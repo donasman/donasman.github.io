@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).parent
 OUT = HERE.parent / "assets" / "reel"
 SRC = (HERE / "reel.html").resolve().as_uri()
-POSTER_AT = 14.7
+POSTER_AT = 28.4  # 끝 장면(이름)이 다 나온 시점, 실제 초
 
 
 def open_page(p, dark=False):
@@ -96,8 +96,8 @@ def render(dark=False):
 
 if __name__ == "__main__":
     if "--sheet" in sys.argv:
-        sheet([0.6, 1.2, 1.9, 2.5, 3.25, 3.9, 4.6, 5.0, 5.9, 6.4, 6.95, 7.3, 7.97, 8.6, 9.35, 9.75, 10.35, 10.9,
-               11.35, 11.8, 12.2, 12.95, 13.5, 14.5], dark="--dark" in sys.argv)
+        # 타임라인 기준 시각에 SLOW(1.4)를 곱한 실제 초
+        sheet([0.84, 1.68, 2.66, 3.50, 4.55, 5.46, 6.44, 7.00, 8.26, 8.96, 9.73, 10.22, 11.16, 12.04, 13.09, 13.65, 14.49, 15.26, 15.89, 16.52, 18.06, 19.18, 20.02, 21.84, 22.68, 23.52, 24.22, 26.04, 26.74, 28.42], dark="--dark" in sys.argv)
     else:
         render(dark=False)
         render(dark=True)
