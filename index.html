@@ -44,7 +44,7 @@
         공공 포털 백엔드를 12개월간 유지보수했습니다. 중복과 경합은 잠금·조건부&nbsp;UPDATE·unique&nbsp;제약으로 막고, 동시 요청 테스트로 증명합니다.
       </p>
       <div class="actions">
-        <a class="btn" href="assets/jeong-geonhui-backend-portfolio.pdf" download="정건희_포트폴리오_2026-11-24.pdf">PDF 포트폴리오 받기</a>
+        <a class="btn" href="assets/jeong-geonhui-backend-portfolio.pdf" download="정건희_통합_포트폴리오.pdf">PDF 포트폴리오 받기</a>
         <a class="textlink" href="https://github.com/donasman">GitHub</a>
         <a class="textlink mono" href="mailto:rjsgmlq33@gmail.com">rjsgmlq33@gmail.com</a>
       </div>
@@ -64,7 +64,7 @@
           aria-describedby="reel-cap"></video>
       </div>
       <div class="reel-bar">
-        <p class="reel-cap" id="reel-cap">15초 쇼릴. 실무와 세 프로젝트의 핵심 동작을 한 장면씩 담았습니다: 3,000만 건 재실행, PitchLog 수집 경로, FantaSteel 동시 입고 잠금, LessonTree blue/green 전환.</p>
+        <p class="reel-cap" id="reel-cap">15초 쇼릴. 실무와 세 프로젝트의 핵심 동작을 한 장면씩 담았습니다: 분석지표 63종 배치, PitchLog 수집 경로, FantaSteel 동시 입고 잠금, LessonTree blue/green 전환.</p>
         <div class="reel-actions">
           <button class="reel-toggle" type="button">일시 정지</button>
           <a class="textlink" href="assets/reel/showreel.mp4" download="정건희_쇼릴.mp4">MP4 내려받기</a>
@@ -104,16 +104,123 @@
         <div class="entity exps">
           <div class="head"><span class="tbl">experiences</span><span class="ko">경험</span></div>
           <div class="nodes">
+            <button class="node" data-id="work"><span class="mark sm tile"><img src="assets/marks/work.svg" alt="" width="40" height="40"></span><span class="t">도시재생 종합정보체계 유지관리</span><span class="sub">실무, 2024.09 – 2025.08</span></button>
             <button class="node" data-id="fantasteel"><span class="mark sm"><img src="assets/marks/fantasteel.svg" alt="" width="40" height="40"></span><span class="t">FantaSteel ERP</span><span class="sub">팀 프로젝트 5인, 2026.09 – 2026.10</span></button>
             <button class="node" data-id="pitchlog"><span class="mark sm"><img src="assets/marks/pitchlog.svg" alt="" width="40" height="40"></span><span class="t">PitchLog League</span><span class="sub">개인 프로젝트, 2026.08 – 2026.10</span></button>
             <button class="node" data-id="readme"><span class="mark sm"><img src="assets/marks/readme.svg" alt="" width="40" height="40"></span><span class="t">리드미</span><span class="sub">개인 프로젝트, 2026.11 – 현재</span></button>
-            <button class="node" data-id="work"><span class="mark sm tile"><img src="assets/marks/work.svg" alt="" width="40" height="40"></span><span class="t">도시재생 종합정보체계 유지관리</span><span class="sub">실무, 2024.09 – 2025.08</span></button>
             <button class="node" data-id="hansotbap"><span class="mark sm"><img src="assets/marks/hansotbap.svg" alt="" width="40" height="40"></span><span class="t">한솥밥</span><span class="sub">해커톤 5인 대상, 2026.11</span></button>
             <button class="node" data-id="lessontree"><span class="mark sm tile"><img src="assets/marks/lessontree.png" alt="" width="40" height="40"></span><span class="t">과외나무 LessonTree</span><span class="sub">팀 프로젝트 3인 팀장, 2024.04 – 2024.05</span></button>
           </div>
         </div>
       </div>
       <p class="schema-hint">기술을 고르면 그 기술을 쓴 경험이 표시돼요. 경험을 누르면 해당 내용으로 이동해요.</p>
+    </div>
+  </section>
+
+  <!-- ======================= 실무 ======================= -->
+  <section class="entry" id="work">
+    <div class="wrap">
+      <header class="entry-head">
+        <div class="meta">
+          <span class="kind">실무</span>
+          <span>2024.09 – 2025.08, 12개월</span>
+          <span>아이티커넥 소속 프리랜서(주임), 응용SW개발</span>
+          <span>발주 주택도시보증공사</span>
+          <span class="stack">Java(Spring Legacy), JavaScript, ArcGIS JS, PostgreSQL(PostGIS), Python, SQL, QGIS</span>
+        </div>
+        <div>
+          <h2 class="titled"><span class="mark tile"><img src="assets/marks/work.svg" alt="" width="40" height="40"></span><span>도시재생 종합정보체계 유지관리</span></h2>
+          <p class="lead">국토교통부의 도시재생 종합정보체계를 주택도시보증공사가 발주한 유지관리 사업에서, 수행사 소속으로 전국 도시재생 사업지와 토지·건축물 데이터를 다루는 공공 포털과 지도 서비스(우리동네 재생정보)의 유지보수, 도시재생 분석지표 63종의 연례 갱신을 맡았습니다.</p>
+          <div class="links">
+            <a class="textlink mono" href="https://www.city.go.kr">city.go.kr</a>
+            <a class="textlink mono" href="https://www.city.go.kr/map/index.do">city.go.kr/map</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="block-title"><h3>맡은 일</h3></div>
+      <div class="row"><div class="k">유지보수</div><div class="v">수년간 운영된 Spring Legacy와 PostgreSQL 구조를 화면, 쿼리, 테이블 순으로 거슬러 올라가며 분석해 오류를 고쳤습니다. 데이터를 갱신한 뒤 통계와 화면에서 드러나는 오류도 확인해 수정했습니다.</div></div>
+      <div class="row"><div class="k">데이터 갱신</div><div class="v">국가중점데이터로 개방되는 도시재생 분석지표 63종(활성화지역 진단 5, 쇠퇴진단 40, 잠재력 18)의 연례 갱신을 맡았습니다. 활성화지역 진단지표는 도시재생법 시행령 제17조의 활성화지역 지정 기준을 지도에서 진단하는 기능에 쓰이고, 지표는 분류에 따라 시군구·읍면동·집계구 단위로 만들었습니다.</div></div>
+      <div class="row"><div class="k">연도별 레이어 운영</div><div class="v">연례 갱신마다 지표와 사업 데이터를 연도별 ArcGIS 레이어로 만들어 배포하고, 화면 코드가 새 연도 레이어를 보도록 전환했습니다.</div></div>
+      <div class="row"><div class="k">지도 서비스 운영</div><div class="v">우리동네 재생정보(ArcGIS JS 화면)의 요청을 처리했습니다. 연례 갱신 뒤 새 연도 값이 지도 레이어와 그래프에 맞게 나오는지 확인하고, 지표 미표시 같은 표시 오류와 그래프 변경·범례 추가 요청을 반영했습니다.</div></div>
+      <div class="row"><div class="k">진단 로직과 데이터 검증</div><div class="v">활성화지역진단의 부합 판정에서 경계값, 값이 없는 지역, 지표값 설정 처리 오류를 고쳤습니다. 갱신 뒤에는 시군구·읍면동·격자 값과 지도·표·차트의 건수를 대조해 어긋난 곳을 바로잡았습니다.</div></div>
+      <div class="row"><div class="k">공간정보</div><div class="v">지자체가 제출한 사업경계 레이어를 하나로 통합하고, 좌표계 불일치와 위상 오류를 QGIS 검증 도구로 확인해 보정했습니다. 처음 다룬 GIS는 사내 문서와 QGIS 실무자 커뮤니티에 질문하며 익혔습니다.</div></div>
+      <div class="row"><div class="k">조회 성능과 공공데이터</div><div class="v">진단 대상이 많을수록 늘어나는 지도 조회를 조회 조건과 반환 항목을 줄여 개선했습니다. 체육시설·도서관 같은 기초생활인프라 공공데이터를 좌표로 변환하며 실패와 중복 데이터를 정리했습니다.</div></div>
+
+      <div class="block-title"><h3>해결한 문제</h3></div>
+      <div class="cases">
+        <details class="case">
+          <summary>
+            <span class="tag">배치 구축</span>
+            <span><h4>도시재생 분석지표 63종을 만드는 연례 갱신 배치</h4><span class="res">엑셀로 손수 집계하던 지표를 원시 데이터만 넣으면 나오게 바꿨습니다</span></span>
+            <span class="pm" aria-hidden="true"></span>
+          </summary>
+          <div class="body"><div class="steps">
+            <div class="step"><div class="k">문제</div><div class="v">분석지표 63종(활성화지역 진단 5, 쇠퇴진단 40, 잠재력 18)을 매년 원시 데이터에서 엑셀로 손수 집계해 만들었습니다. 지표 수와 원시 데이터가 많아 같은 수작업이 해마다 반복됐습니다.</div></div>
+            <div class="step"><div class="k">해결</div><div class="v">
+              <ul class="list">
+                <li>Python으로 원시 데이터를 추출해 기존 산식대로 지표를 계산하고, 복잡한 산식은 SQL로 처리했습니다.</li>
+                <li>시군구는 한 번에, 읍면동은 시도별, 집계구는 시군구별로 나눠 실행했습니다.</li>
+                <li>행정구역 코드 매칭을 가장 중점으로 검증하고, 필수 값이 빠진 곳은 NULL로 두고 원인을 찾아 비고에 적었습니다.</li>
+                <li>결과에 이상이 있으면 앞 단계 데이터까지 오염됐다고 보고, 부분 수정 대신 결과를 지우고 처음부터 다시 만들었습니다.</li>
+              </ul>
+              <div class="flow">
+                <div class="node2"><b>원시 데이터</b>엑셀 추출(Python)</div>
+                <div class="arr"></div>
+                <div class="node2 hl"><b>지표 계산</b>기존 산식, 복잡한 산식은 SQL</div>
+                <div class="arr"></div>
+                <div class="node2 hl"><b>검증</b>행정구역 코드 매칭, 누락은 NULL·비고</div>
+                <div class="arr"></div>
+                <div class="node2"><b>적재</b>필요하면 지도 레이어와 병합</div>
+              </div>
+            </div></div>
+            <div class="step"><div class="k result">결과</div><div class="v">원시 데이터를 넣으면 63종이 나오는 구조가 되어 엑셀 수작업이 사라졌고, 일의 중심이 결과 검토와 ETL 코드 관리로 옮겨 갔습니다. 과거 활성화지역진단 지표에 오류가 제기됐을 때 같은 파이프라인으로 2022·2023년 지표를 다시 만들었습니다.</div></div>
+          </div></div>
+        </details>
+
+        <details class="case">
+          <summary>
+            <span class="tag">기준 정하기</span>
+            <span><h4>지자체마다 다른 공간정보 제출 형식 통일</h4><span class="res">지자체마다 다르게 들어오던 자료를 같은 기준으로 관리하게 됐습니다</span></span>
+            <span class="pm" aria-hidden="true"></span>
+          </summary>
+          <div class="body"><div class="steps">
+            <div class="step"><div class="k">문제</div><div class="v">지자체마다 사업경계 파일의 형식과 좌표계가 달라, 자료를 모을 때마다 변환하고 확인하는 데 시간이 걸렸습니다.</div></div>
+            <div class="step"><div class="k">원인</div><div class="v">제출 기준이 없어서 지자체마다 쓰던 형식 그대로 제출했습니다.</div></div>
+            <div class="step"><div class="k">해결</div><div class="v"><ul class="list">
+              <li>입력 데이터 표준을 정의한 제출 규격과 작성 가이드를 만들어 지자체에 배포했습니다.</li>
+              <li>이미 받은 파일은 좌표계를 하나로 변환하고 데이터 형식을 맞춰 하나의 레이어로 통합했습니다.</li>
+            </ul></div></div>
+            <div class="step"><div class="k result">결과</div><div class="v">지자체마다 다르게 들어오던 자료를 같은 기준으로 관리할 수 있게 됐습니다.</div></div>
+          </div></div>
+        </details>
+
+        <details class="case">
+          <summary>
+            <span class="tag">기준 정하기</span>
+            <span><h4>행정구역이 바뀌어도 이어지는 연도별 지표</h4><span class="res">통합, 분리 같은 변경 유형별로 처리 기준을 세웠습니다</span></span>
+            <span class="pm" aria-hidden="true"></span>
+          </summary>
+          <div class="body"><div class="steps">
+            <div class="step"><div class="k">문제</div><div class="v">지표를 매년 갱신하는데, 과거대비 인구변화처럼 여러 해의 값을 비교하는 지표는 기준 행정구역이 통합되거나 분리되면 이전 값과 비교할 수 없었습니다.</div></div>
+            <div class="step"><div class="k">해결</div><div class="v">통합, 분리 같은 변경 유형별로 처리 기준을 세워 갱신 작업에 적용했습니다. 반복되는 데이터 작업일수록 기준을 먼저 정해 두어야 매번 같은 결과가 나온다는 것을 배웠습니다.</div></div>
+          </div></div>
+        </details>
+
+        <details class="case">
+          <summary>
+            <span class="tag">장애 원인 추적</span>
+            <span><h4>지도 서비스에서 레이어를 골라도 안 보이던 오류</h4><span class="res">id 값을 바로잡은 뒤에도 남은 증상을 다시 추적해, 필터 컬럼에 인덱스를 줬습니다</span></span>
+            <span class="pm" aria-hidden="true"></span>
+          </summary>
+          <div class="body"><div class="steps">
+            <div class="step"><div class="k">문제</div><div class="v">지도에서 레이어를 선택해도 표시되지 않았습니다. 겉으로는 하나의 증상이었지만 원인이 두 가지 겹쳐 있어, 하나를 고친 뒤에도 같은 증상이 남았습니다.</div></div>
+            <div class="step"><div class="k">원인</div><div class="v">개발자 도구 네트워크 탭에서 요청을 확인해 보니, 지표를 갱신하면서 레이어 id 컬럼 값과 요청에 보내는 값이 달라져 있었습니다. 이를 고쳐 보고한 뒤에도 테스트 담당자가 여전히 안 보인다고 해 다시 확인하니, 레이어 데이터가 커져 검색이 오래 걸리다 보니 표시되지 않는 것처럼 보인 것이었습니다.</div></div>
+            <div class="step"><div class="k">해결</div><div class="v">id 값은 화면 코드에서 갱신된 지표에 맞춰 고쳤습니다. 느린 검색은 ArcGIS로 배포한 레이어 데이터에 인덱스를 추가해 풀었습니다. 지도에서는 사업정보, 지역현황 같은 주제 아래 연도와 부처 분류 등 여러 조건으로 레이어를 골라 보게 되어 있어, 이 필터가 조회 조건으로 쓰는 컬럼에 인덱스를 줬습니다.</div></div>
+            <div class="step"><div class="k result">결과</div><div class="v">레이어 검색 시간이 약 1분에서 20~30초로 줄었고, 고른 레이어가 지도에 정상 표시됩니다.</div></div>
+          </div></div>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -177,20 +284,20 @@
         <div class="k">GitHub 기록</div>
         <div class="v">
           <div class="facts">
-            <div><b>110</b>PR 작성</div>
-            <div><b>250</b>PR 병합 담당(팀 전체 448)</div>
+            <div><b>109</b>PR 작성(팀 전체 442)</div>
+            <div><b>244</b>병합 처리</div>
             <div><b>8,472</b>줄 가짜 DB 삭제</div>
             <div><b>16</b>개 PR로 화면 서버 전환</div>
           </div>
-          <p class="note">2026.10.27 기준입니다.</p>
+          <p class="note">2026.11.25 기준입니다.</p>
         </div>
       </div>
 
       <div class="block-title"><h3>맡은 일</h3></div>
-      <div class="row"><div class="k">서버 공통 기반</div><div class="v">ERD를 Prisma 스키마와 초기 마이그레이션(CHECK 제약, 부분 unique 인덱스)으로 옮기고 오류 처리, 응답 형식, 쿠키 인증, 권한 검사, 채번, 작업 로그 기록 공통 모듈을 만들었습니다. 팀원이 같은 기준으로 구현하도록 모듈별 구현 안내 문서 15개를 썼습니다.</div></div>
+      <div class="row"><div class="k">서버 공통 기반</div><div class="v">ERD를 Prisma 스키마와 초기 마이그레이션(CHECK 제약, 부분 unique 인덱스)으로 옮기고 오류 처리, 응답 형식, 쿠키 인증, 권한 검사, 채번, 작업 로그 기록 공통 모듈을 만들었습니다. 팀원이 같은 기준으로 구현하도록 작업 안내 문서 15개를 썼습니다.</div></div>
       <div class="row"><div class="k">직접 구현</div><div class="v">구매(요청, 부서장 승인, 발주, 입고), MRP, 조직, 업무·알림, Message → ERP 모듈의 서버 API와 화면 연결.</div></div>
       <div class="row"><div class="k">화면 서버 전환</div><div class="v">처음에는 화면이 브라우저 안 가짜 DB로 돌았습니다. PR 16개에 걸쳐 영역별로 실제 서버 API에 붙이고 가짜 DB가 검증하던 동작은 서버 DB 테스트로 옮긴 뒤, 가짜 DB(35개 파일, 8,472줄)를 지웠습니다.</div></div>
-      <div class="row"><div class="k">협업</div><div class="v">Git 흐름과 PR 규칙을 정하고 팀 PR 병합과 공용 DB 반영을 맡았습니다. PR마다 테스트를 뺀 변경 줄 수와 머지 순서를 적어 작게 나눠 올렸습니다.</div></div>
+      <div class="row"><div class="k">협업</div><div class="v">Git 흐름과 PR 규칙을 정하고 팀 PR 병합과 공용 DB 반영을 맡았습니다. PR마다 테스트를 뺀 변경 줄 수와 병합 순서를 적어 작게 나눠 올렸습니다.</div></div>
 
       <div class="block-title"><h3>설계 포인트</h3></div>
       <div class="row"><div class="k">구매 데이터 모델</div><div class="v">
@@ -519,7 +626,7 @@
           <span class="kind">개인 프로젝트 · 개발 중</span>
           <span>2026.11.12 – 현재</span>
           <span>1인, 서버·화면·배포 설계</span>
-          <span class="stack">Java 21, Spring Boot 4.1, Spring Session JDBC, PostgreSQL 16, Flyway, Testcontainers, Claude API, React, TypeScript</span>
+          <span class="stack">Java 21, Spring Boot 4.1, Spring Security, JPA, Spring Session JDBC, PostgreSQL 16, Flyway, JUnit, Testcontainers, Claude API, React, TypeScript</span>
         </div>
         <div>
           <h2 class="titled"><span class="mark"><img src="assets/marks/readme.svg" alt="" width="40" height="40"></span><span>리드미</span></h2>
@@ -578,7 +685,7 @@
             <div class="step"><div class="k">문제</div><div class="v">같은 공고가 그룹마다, 사람마다 올라옵니다. 주소도 추적값(<code>utm_</code>, <code>ref</code>)이나 <code>m.</code> 도메인 때문에 제각각이라 주소만으로는 같은 공고인지 알 수 없고, 공고마다 LLM 분석을 돌리면 같은 공고에 비용이 여러 번 듭니다.</div></div>
             <div class="step"><div class="k">해결</div><div class="v">
               <ul class="list">
-                <li>공고키를 만듭니다. 사람인·원티드 등 7개 사이트는 <code>사이트:공고번호</code>, 그 밖은 추적값을 뺀 주소, 링크가 없으면 회사명·직무·마감일의 해시입니다. 이 키에 unique를 걸고 <code>ON CONFLICT DO NOTHING</code>으로 넣어, 동시에 올려도 공고 본체는 한 행입니다.</li>
+                <li>공고키를 만듭니다. 사람인·원티드 등 7개 사이트는 <code>사이트:공고번호</code>, 그 밖은 추적값을 뺀 주소, 링크가 없으면 회사명·직무·마감일의 해시입니다. 이 키에 unique를 걸고 <code>ON CONFLICT DO NOTHING</code>으로 넣어, 같은 공고의 본체는 한 행만 저장합니다.</li>
                 <li>공고 본체를 그룹끼리 나눠 쓰므로 사이트 판정은 호스트를 점 경계로 봅니다. <code>fakesaramin.co.kr</code> 같은 주소가 사람인 공고키를 얻어 다른 그룹 공고의 원문 링크를 가로채지 못합니다.</li>
                 <li>분석은 조건부 UPDATE(<code>analysis_started_at</code>)로 먼저 잡은 요청만 돌리고, 서버가 죽어 오래 남은 표시는 다음 요청이 다시 잡습니다. LLM은 트랜잭션 밖에서 부릅니다.</li>
               </ul>
@@ -623,7 +730,7 @@
           </summary>
           <div class="body"><div class="steps">
             <div class="step"><div class="k">문제</div><div class="v">카드 뽑기, 공고 읽어 오기 보완, 공고 분석, 메일 분류 같은 기능이 Claude API를 부릅니다. 사용자마다 한 달 한도를 두려면 쓴 금액이 빠짐없이 남아야 하는데, 부른 쪽 트랜잭션이 롤백되면 이미 청구된 호출의 기록까지 사라집니다.</div></div>
-            <div class="step"><div class="k">해결</div><div class="v">모든 기능이 <code>Llm</code> 한 곳을 거칩니다. 시도마다 토큰과 금액을 <code>REQUIRES_NEW</code> 트랜잭션으로 따로 커밋하고, 단가표에 없는 모델은 가장 비싼 단가로 셉니다. 한도(서울 기준 이번 달)는 기능을 시작할 때 보고, 답을 못 받으면 503(청구 없음), 받았지만 쓸 수 없으면 502(청구 있음)로 나눴습니다. 답을 기다리며 DB 연결을 잡지 않도록 트랜잭션 안에서는 부르지 않습니다.</div></div>
+            <div class="step"><div class="k">해결</div><div class="v">모든 기능이 <code>Llm</code> 한 곳을 거칩니다. 시도마다 토큰과 금액을 <code>REQUIRES_NEW</code> 트랜잭션으로 따로 커밋하고, 단가표에 없는 모델은 가장 비싼 단가로 셉니다. 한도(한국 시간 기준 이번 달)는 기능을 시작할 때 보고, 답을 못 받으면 503(청구 없음), 받았지만 쓸 수 없으면 502(청구 있음)로 나눴습니다. 답을 기다리며 DB 연결을 잡지 않도록 트랜잭션 안에서는 부르지 않습니다.</div></div>
             <div class="step"><div class="k result">결과</div><div class="v">쓸 수 없는 답도 청구 기록이 남는 것, 한도가 사람마다 따로 세지는 것을 테스트로 확인합니다.</div></div>
             <div class="step"><div class="k">돌아보면</div><div class="v">같은 사람이 동시에 두 기능을 시작하면 둘 다 한도 검사를 통과할 수 있습니다. 넘는 양이 일 하나만큼이라 코드에 <code>shortcut:</code>으로 남겨 두었고, 문제가 되면 사람마다 잠그겠습니다.</div></div>
           </div></div>
@@ -637,122 +744,6 @@
     </div>
   </section>
 
-  <!-- ======================= 실무 ======================= -->
-  <section class="entry" id="work">
-    <div class="wrap">
-      <header class="entry-head">
-        <div class="meta">
-          <span class="kind">실무</span>
-          <span>2024.09 – 2025.08, 12개월</span>
-          <span>아이티커넥 소속 프리랜서(주임), 응용SW개발</span>
-          <span>발주 주택도시보증공사</span>
-          <span class="stack">Java(Spring Legacy), PostgreSQL, Python, QGIS, ArcGIS</span>
-        </div>
-        <div>
-          <h2 class="titled"><span class="mark tile"><img src="assets/marks/work.svg" alt="" width="40" height="40"></span><span>도시재생 종합정보체계 유지관리</span></h2>
-          <p class="lead">국토교통부의 도시재생 종합정보체계를 주택도시보증공사가 발주한 유지관리 사업에서, 수행사 소속으로 전국 도시재생 사업지와 토지·건축물 데이터를 다루는 공공 포털의 백엔드 유지보수와 연 단위 데이터 갱신을 맡았습니다.</p>
-          <div class="links"><a class="textlink mono" href="https://www.city.go.kr">city.go.kr</a></div>
-        </div>
-      </header>
-
-      <div class="block-title"><h3>맡은 일</h3></div>
-      <div class="row"><div class="k">유지보수</div><div class="v">수년간 운영된 Spring Legacy와 PostgreSQL 구조를 화면, 쿼리, 테이블 순으로 거슬러 올라가며 분석해 오류를 고쳤습니다. 데이터를 갱신한 뒤 통계와 화면에서 드러나는 오류도 확인해 수정했습니다.</div></div>
-      <div class="row"><div class="k">데이터 갱신</div><div class="v">국가중점데이터로 개방되는 도시재생 지표의 연례 갱신을 맡았습니다. 도시재생법 시행령 제17조의 활성화지역 지정 기준을 지도에서 진단하는 활성화지역진단 기능에 쓰이는 지표 다섯 개(과거대비 인구변화, 최근 인구변화, 과거대비 사업체변화, 최근 사업체변화, 노후건축물비율)를 가공했고, 공공데이터와 GIS 데이터를 정기적으로 처리했습니다.</div></div>
-      <div class="row"><div class="k">연도별 레이어 운영</div><div class="v">연례 갱신마다 지표와 사업 데이터를 연도별 ArcGIS 레이어로 만들어 배포하고, 화면 코드가 새 연도 레이어를 보도록 전환했습니다.</div></div>
-      <div class="row"><div class="k">진단 로직과 데이터 검증</div><div class="v">활성화지역진단의 부합 판정에서 경계값, 값이 없는 지역, 지표값 설정 처리 오류를 고쳤습니다. 갱신 뒤에는 시군구·읍면동·격자 값과 지도·표·차트의 건수를 대조해 어긋난 곳을 바로잡았습니다.</div></div>
-      <div class="row"><div class="k">공간정보</div><div class="v">지자체가 제출한 사업경계 레이어를 하나로 통합하고, 좌표계 불일치와 위상 오류를 QGIS 검증 도구로 확인해 보정했습니다. 처음 다룬 GIS는 사내 문서와 QGIS 실무자 커뮤니티에 질문하며 익혔습니다.</div></div>
-      <div class="row"><div class="k">조회 성능과 공공데이터</div><div class="v">진단 대상이 많을수록 늘어나는 지도 조회를 조회 조건과 반환 항목을 줄여 개선했습니다. 체육시설·도서관 같은 기초생활인프라 공공데이터를 좌표로 변환하며 실패와 중복 데이터를 정리했습니다.</div></div>
-
-      <div class="block-title"><h3>해결한 문제</h3></div>
-      <div class="cases">
-        <details class="case">
-          <summary>
-            <span class="tag">대량 데이터</span>
-            <span><h4>건축물대장 3,000만 건 갱신 작업 재설계</h4><span class="res">멈춰도 처음부터 다시 돌리지 않게 됐고, 다음 해에도 그대로 쓸 수 있게 남겼습니다</span></span>
-            <span class="pm" aria-hidden="true"></span>
-          </summary>
-          <div class="body"><div class="steps">
-            <div class="step"><div class="k">문제</div><div class="v">전국 건축물대장(약 3,000만 건 CSV)으로 노후건축물 비율 같은 지표와 용도·구조·연도별 GIS 레이어를 매년 새로 만들어야 했습니다. 노후건축물 비율은 활성화지역 지정 기준에 쓰이는 지표라 매년 같은 기준으로 다시 만들 수 있어야 했습니다. 전년도 코드는 그대로 돌지 않았고, 실패하면 어디서 왜 멈췄는지 알기 어려웠습니다.</div></div>
-            <div class="step"><div class="k">원인</div><div class="v"><ul class="list">
-              <li>파일이 커서 한 번에 읽어 처리하기 어려웠습니다.</li>
-              <li>건축물대장 데이터셋 구성이 바뀌어 전년도 코드와 맞지 않았습니다.</li>
-              <li>지표마다 코드가 따로 실행되고 실패 기록이 남지 않아, 멈추면 처음부터 다시 돌려야 했습니다.</li>
-            </ul></div></div>
-            <div class="step"><div class="k">해결</div><div class="v">
-              <ul class="list">
-                <li>지표별로 필요한 컬럼만 골라 읽는 전처리 단계를 만들었습니다.</li>
-                <li>흩어져 있던 실행 코드를 하나의 실행 흐름으로 합쳤습니다.</li>
-                <li>처리 단위를 나누고 적재 전에 검증해, 다시 실행해도 결과가 같게 했습니다.</li>
-                <li>실패하면 원인을 로그로 남기고, 마지막 저장 시점부터 이어서 처리하게 했습니다.</li>
-              </ul>
-              <div class="flow">
-                <div class="node2"><b>건축물대장 CSV</b>약 3,000만 건</div>
-                <div class="arr"></div>
-                <div class="node2 hl"><b>컬럼 선별 읽기</b>지표별 필요한 컬럼만</div>
-                <div class="arr"></div>
-                <div class="node2 hl"><b>분할 처리와 검증</b>실패 원인 로그, 저장 시점 기록</div>
-                <div class="arr"></div>
-                <div class="node2"><b>적재와 산출</b>지표, GIS 레이어</div>
-              </div>
-              <div class="sim resume" data-sim="resume">
-                <div class="bars">
-                  <div class="bar-row" data-row="before"><span class="bar-k">이전</span><div class="bar" aria-hidden="true"></div><span class="bar-st">준비</span></div>
-                  <div class="bar-row" data-row="after"><span class="bar-k">이후</span><div class="bar" aria-hidden="true"></div><span class="bar-st">준비</span></div>
-                </div>
-                <p class="bar-legend">칸 하나가 처리 단위이고, 칸 아래 표시가 저장 시점입니다.</p>
-                <div class="sim-foot"><p class="sim-cap" aria-live="polite">같은 작업이 중간에 실패했을 때 두 방식이 어떻게 다시 도는지 비교합니다.</p><button class="replay" type="button">다시 보기</button></div>
-              </div>
-            </div></div>
-            <div class="step"><div class="k result">결과</div><div class="v">필요한 지표와 레이어를 산출했고, 중간에 멈춰도 3,000만 건을 처음부터 다시 돌리지 않게 됐습니다. 다음 갱신에서도 그대로 쓸 수 있게 정리해 두었습니다.</div></div>
-          </div></div>
-        </details>
-
-        <details class="case">
-          <summary>
-            <span class="tag">기준 정하기</span>
-            <span><h4>지자체마다 다른 공간정보 제출 형식 통일</h4><span class="res">지자체마다 다르게 들어오던 자료를 같은 기준으로 관리하게 됐습니다</span></span>
-            <span class="pm" aria-hidden="true"></span>
-          </summary>
-          <div class="body"><div class="steps">
-            <div class="step"><div class="k">문제</div><div class="v">지자체마다 사업경계 파일의 형식과 좌표계가 달라, 자료를 모을 때마다 변환하고 확인하는 데 시간이 걸렸습니다.</div></div>
-            <div class="step"><div class="k">원인</div><div class="v">제출 기준이 없어서 지자체마다 쓰던 형식 그대로 제출했습니다.</div></div>
-            <div class="step"><div class="k">해결</div><div class="v"><ul class="list">
-              <li>입력 데이터 표준을 정의한 제출 규격과 작성 가이드를 만들어 지자체에 배포했습니다.</li>
-              <li>이미 받은 파일은 좌표계를 하나로 변환하고 데이터 형식을 맞춰 하나의 레이어로 통합했습니다.</li>
-            </ul></div></div>
-            <div class="step"><div class="k result">결과</div><div class="v">지자체마다 다르게 들어오던 자료를 같은 기준으로 관리할 수 있게 됐습니다.</div></div>
-          </div></div>
-        </details>
-
-        <details class="case">
-          <summary>
-            <span class="tag">기준 정하기</span>
-            <span><h4>행정구역이 바뀌어도 이어지는 연도별 지표</h4><span class="res">통합, 분리 같은 변경 유형별로 처리 기준을 세웠습니다</span></span>
-            <span class="pm" aria-hidden="true"></span>
-          </summary>
-          <div class="body"><div class="steps">
-            <div class="step"><div class="k">문제</div><div class="v">지표를 매년 갱신하는데, 과거대비 인구변화처럼 여러 해의 값을 비교하는 지표는 기준 행정구역이 통합되거나 분리되면 이전 값과 비교할 수 없었습니다.</div></div>
-            <div class="step"><div class="k">해결</div><div class="v">통합, 분리 같은 변경 유형별로 처리 기준을 세워 갱신 작업에 적용했습니다. 반복되는 데이터 작업일수록 기준을 먼저 정해 두어야 매번 같은 결과가 나온다는 것을 배웠습니다.</div></div>
-          </div></div>
-        </details>
-
-        <details class="case">
-          <summary>
-            <span class="tag">장애 원인 추적</span>
-            <span><h4>지도 레이어를 골라도 안 보이던 오류</h4><span class="res">id 값을 바로잡은 뒤에도 남은 증상을 다시 추적해, 필터 컬럼에 인덱스를 줬습니다</span></span>
-            <span class="pm" aria-hidden="true"></span>
-          </summary>
-          <div class="body"><div class="steps">
-            <div class="step"><div class="k">문제</div><div class="v">지도에서 레이어를 선택해도 표시되지 않았습니다. 겉으로는 하나의 증상이었지만 원인이 두 가지 겹쳐 있어, 하나를 고친 뒤에도 같은 증상이 남았습니다.</div></div>
-            <div class="step"><div class="k">원인</div><div class="v">개발자 도구 네트워크 탭에서 요청을 확인해 보니, 지표를 갱신하면서 레이어 id 컬럼 값과 요청에 보내는 값이 달라져 있었습니다. 이를 고쳐 보고한 뒤에도 테스트 담당자가 여전히 안 보인다고 해 다시 확인하니, 레이어 데이터가 커져 검색이 오래 걸리다 보니 표시되지 않는 것처럼 보인 것이었습니다.</div></div>
-            <div class="step"><div class="k">해결</div><div class="v">id 값은 화면 코드에서 갱신된 지표에 맞춰 고쳤습니다. 느린 검색은 ArcGIS로 배포한 레이어 데이터에 인덱스를 추가해 풀었습니다. 지도에서는 사업정보, 지역현황 같은 주제 아래 연도와 부처 분류 등 여러 조건으로 레이어를 골라 보게 되어 있어, 이 필터가 조회 조건으로 쓰는 컬럼에 인덱스를 줬습니다.</div></div>
-            <div class="step"><div class="k result">결과</div><div class="v">정확히 측정하지는 않았지만, "왜 안 나오지?" 하던 레이어가 선택하자마자 보이는 수준이 됐습니다.</div></div>
-          </div></div>
-        </details>
-      </div>
-    </div>
-  </section>
-
   <!-- ======================= 한솥밥 ======================= -->
   <section class="entry" id="hansotbap">
     <div class="wrap">
@@ -762,7 +753,7 @@
           <span>포스코 K-뉴딜 아카데미</span>
           <span>2026.11.09 – 11.10</span>
           <span>5인(팀 세이프루프), 계획서 추출, 충돌 판정 규칙 엔진</span>
-          <span class="stack">Python 3.12, FastAPI, SQLite, Claude API, pytest, React, TypeScript</span>
+          <span class="stack">Python 3.12, FastAPI, SQLite, Claude API(프롬프트 캐시, effort, 서버 쪽 fallback), pytest, React, TypeScript, Claude Code</span>
         </div>
         <div>
           <h2 class="titled"><span class="mark"><img src="assets/marks/hansotbap.svg" alt="" width="40" height="40"></span><span>한솥밥</span></h2>
@@ -963,7 +954,7 @@
       <div class="row"><div class="k">2026.08 – 2026.10</div><div class="v"><b>PitchLog League</b> <span class="sub">개인 프로젝트. 축구 데이터 서비스의 수집·API·운영을 혼자 맡음</span></div></div>
       <div class="row"><div class="k">2024.04 – 2024.05</div><div class="v"><b>과외나무 LessonTree</b> <span class="sub">팀 프로젝트(3인) 팀장</span></div></div>
       <div class="block-title"><h3>학습</h3></div>
-      <div class="row"><div class="k">2026.08 – 현재</div><div class="v"><b>포스코 K-뉴딜 아카데미</b> <span class="sub">LLM 기반 스마트팩토리 AI Assistant 개발 과정, 수강 중</span></div></div>
+      <div class="row"><div class="k">2026.07 – 2026.11</div><div class="v"><b>포스코 K-뉴딜 아카데미</b> <span class="sub">LLM 기반 스마트팩토리 AI Assistant 개발 과정, 수료</span></div></div>
       <div class="row"><div class="k">2026 – 현재</div><div class="v"><b>AI-Byte-Club 스터디</b> <span class="sub">『주니어 백엔드 개발자가 반드시 알아야 할 실무 지식』 챕터별 토론. DB 인덱스, 동시성, 인증과 암호화</span></div></div>
       <div class="row"><div class="k">2024.12 – 2025.05</div><div class="v"><b>백준 알고리즘 스터디</b> <span class="sub">같은 문제를 Java와 JavaScript로 풀며 주 단위 마감 유지</span></div></div>
       <div class="row"><div class="k">2023.12 – 2024.05</div><div class="v"><b>코리아IT아카데미</b> <span class="sub">Java·Spring Boot 기반 웹 개발 과정(빅데이터·AI 헬스케어 플랫폼). Java, Spring Boot, React, MySQL, AWS</span></div></div>
@@ -981,7 +972,7 @@
           <p class="lead">함께 일할 기회나 프로젝트에 대한 질문은 메일로 보내 주세요.</p>
           <a class="big" href="mailto:rjsgmlq33@gmail.com">rjsgmlq33@gmail.com</a>
           <div class="actions">
-            <a class="btn" href="assets/jeong-geonhui-backend-portfolio.pdf" download="정건희_포트폴리오_2026-11-24.pdf">PDF 포트폴리오 받기</a>
+            <a class="btn" href="assets/jeong-geonhui-backend-portfolio.pdf" download="정건희_통합_포트폴리오.pdf">PDF 포트폴리오 받기</a>
             <a class="textlink" href="https://github.com/donasman">GitHub</a>
           </div>
         </div>
@@ -990,7 +981,7 @@
   </section>
 </main>
 
-<footer class="foot"><div class="wrap">정건희, 2026년 11월 24일 업데이트. <a class="textlink" href="v2/">이전 버전(v2)</a></div></footer>
+<footer class="foot"><div class="wrap">정건희, 2026년 11월 29일 업데이트. <a class="textlink" href="v2/">이전 버전(v2)</a></div></footer>
 
 <script src="assets/site.js"></script>
 <script src="assets/motion.js"></script>
