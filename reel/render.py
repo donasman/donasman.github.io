@@ -17,7 +17,8 @@ from playwright.sync_api import sync_playwright
 HERE = Path(__file__).parent
 OUT = HERE.parent / "assets" / "reel"
 SRC = (HERE / "reel.html").resolve().as_uri()
-POSTER_AT = 29.05  # 끝 장면(이름)이 다 나온 시점, 실제 초
+# 포스터를 찍을 시점과 --sheet로 찍을 시점은 reel.html이 정한다(window.reelPosterAt, window.reelSheet).
+# 장면 길이를 바꿔도 여기서 따로 맞출 값이 없다.
 
 
 def open_page(p, dark=False):
@@ -31,11 +32,12 @@ def open_page(p, dark=False):
     return browser, page, errors
 
 
-def sheet(times, dark=False):
+def sheet(dark=False):
     frames = HERE / "frames"
     frames.mkdir(exist_ok=True)
     with sync_playwright() as p:
         browser, page, errors = open_page(p, dark)
+        times = page.evaluate("window.reelSheet")  # 실제 초
         shots = []
         t_prev = 0.0
         # 앞에서부터 차례로 지나가야 타임라인의 시작값이 실제 재생과 같아진다
@@ -70,6 +72,7 @@ def render(dark=False):
         browser, page, errors = open_page(p, dark)
         fps = page.evaluate("window.reelFps")
         dur = page.evaluate("window.reelDuration")
+        poster_at = page.evaluate("window.reelPosterAt")
         n = int(round(fps * dur))
         proc = subprocess.Popen(
             [ffmpeg, "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(fps), "-i", "-",
@@ -82,7 +85,7 @@ def render(dark=False):
             t = i / fps
             page.evaluate("t => window.renderAt(t)", t)
             proc.stdin.write(page.screenshot(type="png"))
-            if abs(t - POSTER_AT) < 0.5 / fps:
+            if abs(t - poster_at) < 0.5 / fps:
                 page.screenshot(path=str(poster))
             if i % 120 == 0:
                 print(f"frame {i}/{n}  {time.time() - started:.0f}s", flush=True)
@@ -96,8 +99,7 @@ def render(dark=False):
 
 if __name__ == "__main__":
     if "--sheet" in sys.argv:
-        # 타임라인 기준 시각에 SLOW(1.4)를 곱한 실제 초
-        sheet([0.84, 1.68, 2.66, 3.50, 4.55, 5.46, 6.16, 6.86, 7.84, 8.96, 10.22, 10.99, 11.76, 12.60, 13.86, 15.12, 16.24, 17.64, 19.04, 20.16, 21.28, 23.24, 24.36, 25.20, 26.46, 27.30, 29.05], dark="--dark" in sys.argv)
+        sheet(dark="--dark" in sys.argv)
     else:
         render(dark=False)
         render(dark=True)

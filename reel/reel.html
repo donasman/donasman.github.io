@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>정건희 쇼릴</title>
-<!-- 약 29초 쇼릴의 원본. 그냥 열면 실시간으로 재생되고, render.py가 #render로 열어 프레임 단위로 찍는다. -->
+<!-- 약 42초 쇼릴의 원본. 그냥 열면 실시간으로 재생되고, render.py가 #render로 열어 프레임 단위로 찍는다. -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=block">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -18,7 +18,15 @@
 <svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
 <script>
 // 타임라인은 BASE초 기준으로 짜고, 재생과 렌더링은 SLOW배 느리게 한다(실제 길이 DUR초).
-const W = 1920, H = 1080, FPS = 60, SLOW = 1.4, BASE = 20.98, DUR = BASE * SLOW;
+// 장면 길이(BASE초, 재생 순서대로). 다음 장면은 앞 장면이 끝난 시각(AT)에 시작하고, 각 장면의 퇴장 시각도 이 길이에서 나온다.
+// 결론 문구를 더 오래 보이게 하려면 그 장면의 길이만 늘리면 된다(뒤 장면, 진행 막대 눈금, 전체 길이가 따라 밀린다).
+const LEN = { open: 5.6, fanta: 4.26, pitch: 4.35, readme: 3.68, hansot: 4.18, lesson: 3.43, close: 4.76 };
+const AT = {};
+let BASE = 0;
+for (const k of Object.keys(LEN)) { AT[k] = BASE; BASE += LEN[k]; }
+const W = 1920, H = 1080, FPS = 60, SLOW = 1.4, DUR = BASE * SLOW;
+const WORK = 2.55; // open 블록 안에서 실무 장면이 시작하는 시각
+const SOURCE = document.currentScript.textContent; // 화면에 쓰는 글자를 모두 담고 있다(글꼴 조각을 미리 받는 데 쓴다)
 // 라이트는 사이트의 기본 색, 다크는 사이트 다크 모드의 색. 잉크 장면(FantaSteel)은 각 테마의 반대 색으로 뒤집는다.
 const DARK = location.hash.includes('dark');
 const C = DARK ? {
@@ -68,9 +76,12 @@ const textAt = (node, schedule, styles) => hooks.push((t) => {
 });
 
 async function build() {
+  // 글꼴은 글자 범위별 조각으로 나뉘어 있어, 쓰는 글자를 넘겨야 한글 조각까지 미리 받는다.
+  // 그러지 않으면 아래에서 글자 폭을 재는 코드(밑줄 길이, 글자 위치, 칩 너비)가 대체 글꼴로 잰다.
+  const glyphs = [...new Set(SOURCE)].join('');
   await Promise.all([
-    document.fonts.load('400 40px "Wanted Sans Variable"'), document.fonts.load('850 40px "Wanted Sans Variable"'),
-    document.fonts.load('500 40px "JetBrains Mono"'), document.fonts.load('700 40px "JetBrains Mono"'),
+    document.fonts.load('400 40px "Wanted Sans Variable"', glyphs), document.fonts.load('850 40px "Wanted Sans Variable"', glyphs),
+    document.fonts.load('500 40px "JetBrains Mono"', glyphs), document.fonts.load('700 40px "JetBrains Mono"', glyphs),
   ]);
   await document.fonts.ready;
 
@@ -110,10 +121,14 @@ async function build() {
   const under = el('rect', { x: 120, y: 742, width: 0, height: 12, rx: 6, fill: C.jade }, s1);
 
   tl.fromTo(l1, { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out' }, 0.1);
+  // 둘째 줄 글자는 제자리 아래쪽에 흩어졌다가 맞물린다. 첫 줄을 덮거나 왼쪽 여백 밖으로 나가거나
+  // 옆 글자와 겹치지 않도록 흩어지는 자리(x, y, 기울기)를 글자마다 정해 둔다.
+  const scatter = [[10, 70, -14], [40, 18, 10], [0, 110, -8], [60, 40, 16], [20, 90, -12]];
   l2.forEach((ch, i) => {
-    const sx = (rnd() - 0.5) * 160, sy = (rnd() - 0.5) * 220, sr = (rnd() - 0.5) * 50;
-    gsap.set(ch, { x: sx * 2.2, y: sy * 2.2, rotation: sr * 1.6, opacity: 0, transformOrigin: '50% 50%' });
-    tl.to(ch, { x: sx, y: sy, rotation: sr, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0.3 + i * 0.04);
+    rnd(); rnd(); rnd(); // 난수 순서를 그대로 두어 아래 표의 흩어진 모양이 바뀌지 않게 한다
+    const [sx, sy, sr] = scatter[i];
+    gsap.set(ch, { x: sx * 1.6, y: sy * 1.9, rotation: sr * 1.6, opacity: 0, transformOrigin: '50% 50%' });
+    tl.to(ch, { x: sx, y: sy, rotation: sr, opacity: 1, duration: 0.6, ease: 'power2.out' }, 0.3 + i * 0.04);
     tl.to(ch, { x: 0, y: 0, rotation: 0, duration: 0.55, ease: 'expo.out' }, 1.02 + i * 0.03);
   });
   tl.fromTo(l3, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'expo.out' }, 1.42);
@@ -140,18 +155,18 @@ async function build() {
   tl.fromTo(scan, { attr: { x: 1030 }, opacity: 0 }, { attr: { x: 1810 }, opacity: 1, duration: 0.5, ease: 'power2.inOut' }, 0.98);
   tl.to(scan, { opacity: 0, duration: 0.15 }, 1.45);
 
-  // 1 → 2: 제목은 위로 빠지고, 표의 칸들이 진행 막대 두 줄로 재배치된다
-  tl.to([l1, ...l2, l3, under], { y: '-=60', opacity: 0, duration: 0.35, ease: 'power2.in', stagger: 0.015 }, 2.0);
+  // 1 → 2: 세 줄이 다 나온 뒤 잠깐 쉬고, 제목은 위로 빠지고 표의 칸들이 진행 막대 두 줄로 재배치된다
+  tl.to([l1, ...l2, l3, under], { y: '-=60', opacity: 0, duration: 0.35, ease: 'power2.in', stagger: 0.015 }, 2.25);
   const BX = 340, CG = 8, CW = (1800 - BX - 19 * CG) / 20, BY = [640, 760], BH = 64;
   const bars = [[], []];
   cells.forEach(({ rect }, i) => {
     if (i >= 40) {
-      tl.to(rect, { opacity: 0, scale: 0.4, duration: 0.3, ease: 'power2.in' }, 2.05 + (i - 40) * 0.01);
+      tl.to(rect, { opacity: 0, scale: 0.4, duration: 0.3, ease: 'power2.in' }, 2.3 + (i - 40) * 0.01);
       return;
     }
     const b = Math.floor(i / 20), k = i % 20;
     bars[b][k] = rect;
-    tl.to(rect, { attr: { x: BX + k * (CW + CG), y: BY[b], width: CW, height: BH, rx: 9 }, fill: C.rule, duration: 0.55, ease: 'expo.inOut' }, 2.05 + i * 0.004);
+    tl.to(rect, { attr: { x: BX + k * (CW + CG), y: BY[b], width: CW, height: BH, rx: 9 }, fill: C.rule, duration: 0.55, ease: 'expo.inOut' }, 2.3 + i * 0.004);
   });
 
   /* ============ 2. 분석지표 63종: 엑셀 수작업에서 배치로 ============ */
@@ -159,30 +174,32 @@ async function build() {
   const s2sub = T(s2, 120, 240, '실무, 공공 포털의 연간 데이터 갱신', 28, 500, C.muted);
   const [counter, cParts] = spans(s2, 120, 490, [['분석지표 ', 64, 650, C.muted], ['0', 180, 850, C.ink], ['종', 72, 760, C.ink]]);
   const cSub = T(s2, 120, 552, '활성화 5 · 쇠퇴 40 · 잠재력 18, 매년 갱신', 30, 500, C.muted);
-  hooks.push((t) => { cParts[1].textContent = fmt(63 * prog(t, 2.45, 3.3, 'power3.out')); });
+  hooks.push((t) => { cParts[1].textContent = fmt(63 * prog(t, WORK + 0.15, WORK + 1.0, 'power3.out')); });
   const lbl = [T(s2, 120, 672, '엑셀', 32, 750, C.ink), T(s2, 120, 792, '배치', 32, 750, C.ink)];
-  const st = [T(s2, 120, 706, '', 22, 600, C.muted), T(s2, 120, 826, '', 22, 600, C.muted)];
+  const st = [T(s2, 120, 708, '', 24, 600, C.muted), T(s2, 120, 828, '', 24, 600, C.muted)];
   const stStyle = { '손으로 집계': { fill: C.muted }, '아직 진행 중': { fill: C.ink }, '계산 · 검증': { fill: C.muted }, '63종 생성': { fill: C.jade } };
-  textAt(st[0], [[0, ''], [2.8, '손으로 집계'], [3.9, '아직 진행 중']], stStyle);
-  textAt(st[1], [[0, ''], [2.8, '계산 · 검증'], [3.95, '63종 생성']], stStyle);
-  const caption = T(s2, 120, 930, '원시 데이터만 넣으면 63종이 나옵니다', 46, 800, C.jade);
+  textAt(st[0], [[0, ''], [WORK + 0.5, '손으로 집계'], [WORK + 1.6, '아직 진행 중']], stStyle);
+  textAt(st[1], [[0, ''], [WORK + 0.5, '계산 · 검증'], [WORK + 1.65, '63종 생성']], stStyle);
+  const caption = T(s2, 120, 906, '원시 데이터만 넣으면 63종이 나옵니다', 48, 800, C.jade);
   const ticks = [];
   gsap.set([s2title, s2sub, counter, cSub, ...lbl, caption], { opacity: 0 });
-  tl.to([s2title, s2sub], { opacity: 1, duration: 0.4, stagger: 0.06 }, 2.3);
-  tl.fromTo(counter, { y: 40 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out' }, 2.4);
-  tl.to([cSub, ...lbl], { opacity: 1, duration: 0.35, stagger: 0.05 }, 2.5);
+  tl.to([s2title, s2sub], { opacity: 1, duration: 0.4, stagger: 0.06 }, WORK);
+  tl.fromTo(counter, { y: 40 }, { y: 0, opacity: 1, duration: 0.5, ease: 'expo.out' }, WORK + 0.1);
+  tl.to([cSub, ...lbl], { opacity: 1, duration: 0.35, stagger: 0.05 }, WORK + 0.2);
   // 엑셀 줄은 몇 칸만 천천히, 배치 줄은 20칸을 빠르게 채운다
-  for (let k = 0; k < 6; k++) tl.to(bars[0][k], { fill: C.muted, duration: 0.1 }, 2.8 + k * 0.2);
-  for (let k = 0; k < 20; k++) tl.to(bars[1][k], { fill: C.jade, duration: 0.08 }, 2.8 + k * 0.058);
-  tl.fromTo(caption, { y: 30 }, { y: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 3.75);
+  for (let k = 0; k < 6; k++) tl.to(bars[0][k], { fill: C.muted, duration: 0.1 }, WORK + 0.5 + k * 0.2);
+  for (let k = 0; k < 20; k++) tl.to(bars[1][k], { fill: C.jade, duration: 0.08 }, WORK + 0.5 + k * 0.058);
+  tl.fromTo(caption, { y: 30 }, { y: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, WORK + 1.45);
 
   // 2 → 4: 마지막 '배치' 칸만 남고, 그 자리에서 잉크가 번져 FantaSteel 장면이 된다(잉크는 마지막 블록)
-  tl.to([s2title, s2sub, counter, cSub, ...lbl, ...st, caption, ...ticks, ...bars[0]], { opacity: 0, duration: 0.25 }, 4.25);
-  tl.to(bars[1].slice(0, 19), { opacity: 0, duration: 0.2 }, 4.28);
-  tl.set(bars[1], { opacity: 0 }, 4.8);
+  const OUT2 = LEN.open - 0.43; // 잉크는 0.05 뒤에 번지기 시작해 0.38 뒤 화면을 다 덮는다
+  tl.to([s2title, s2sub, counter, cSub, ...lbl, ...st, caption, ...ticks, ...bars[0]], { opacity: 0, duration: 0.25 }, OUT2);
+  tl.to(bars[1].slice(0, 19), { opacity: 0, duration: 0.2 }, OUT2 + 0.03);
+  tl.set(bars[1], { opacity: 0 }, OUT2 + 0.55);
 
-  useBlock(4.7, 7.65); // 3. PitchLog: FantaSteel 다음
+  useBlock(4.7, AT.pitch); // 3. PitchLog: FantaSteel 다음
   /* ============ 3. PitchLog League: 외부 API → 제한 → DB ============ */
+  const OUT3 = 4.7 + LEN.pitch - 0.3; // 왼쪽으로 빠지기 시작하는 시각
   const pitch = g(s3);
   const nse = { 'vector-effect': 'non-scaling-stroke' };
   const pRect = el('rect', { x: 600, y: 300, width: 720, height: 460, rx: 22, fill: 'none', stroke: C.jade, 'stroke-width': 6, pathLength: 1, 'stroke-dasharray': 1, 'stroke-dashoffset': 1, ...nse }, pitch);
@@ -203,14 +220,17 @@ async function build() {
   tl.to([s3title, s3sub], { opacity: 1, duration: 0.4, stagger: 0.06 }, 5.0);
 
   // 경기장을 줄여 왼쪽의 데이터 원천으로 보낸다
-  tl.to(pitch, { scale: 0.36, x: 330 - 960, y: 600 - 530, svgOrigin: '960 530', duration: 0.55, ease: 'expo.inOut' }, 5.2);
-  const srcLbl = T(s3, 330, 728, 'API-Football', 32, 750, C.ink, { 'text-anchor': 'middle', opacity: 0 });
-  const srcSub = T(s3, 330, 766, '하루 7,500콜 한도', 24, 500, C.muted, { 'text-anchor': 'middle', opacity: 0 });
-  const gate = g(s3, { opacity: 0 });
+  // 수집 경로는 위쪽에 두고(FLOW만큼 올린다), 아래에 수치 한 줄과 적재 시간 한 줄을 함께 둔다
+  const FLOW = -110;
+  tl.to(pitch, { scale: 0.36, x: 330 - 960, y: 600 + FLOW - 530, svgOrigin: '960 530', duration: 0.55, ease: 'expo.inOut' }, 5.2);
+  const flow = g(s3, { transform: `translate(0 ${FLOW})` });
+  const srcLbl = T(flow, 330, 728, 'API-Football', 32, 750, C.ink, { 'text-anchor': 'middle', opacity: 0 });
+  const srcSub = T(flow, 330, 766, '하루 7,500콜 한도', 24, 500, C.muted, { 'text-anchor': 'middle', opacity: 0 });
+  const gate = g(flow, { opacity: 0 });
   el('rect', { x: 820, y: 540, width: 280, height: 120, rx: 14, fill: C.surface, stroke: C.ink, 'stroke-width': 3 }, gate);
   T(gate, 960, 592, 'API 클라이언트', 32, 750, C.ink, { 'text-anchor': 'middle' });
   T(gate, 960, 632, '분당 자체 상한', 24, 500, C.muted, { 'text-anchor': 'middle' });
-  const db = g(s3, { opacity: 0 });
+  const db = g(flow, { opacity: 0 });
   el('rect', { x: 1430, y: 516, width: 320, height: 36, rx: 9, fill: C.jade }, db);
   const dbRows = [0, 1, 2, 3].map((i) => {
     const r = el('rect', { x: 1430, y: 562 + i * 30, width: 320, height: 22, rx: 6 }, db);
@@ -219,19 +239,21 @@ async function build() {
   });
   T(db, 1590, 728, 'PostgreSQL', 32, 750, C.ink, { 'text-anchor': 'middle' });
   T(db, 1590, 766, '배치 upsert', 24, 500, C.muted, { 'text-anchor': 'middle' });
-  const conn1 = el('line', { x1: 474, y1: 600, x2: 818, y2: 600, stroke: C.ruleD, 'stroke-width': 3, 'stroke-dasharray': '6 9', opacity: 0 }, s3);
-  const conn2 = el('line', { x1: 1102, y1: 600, x2: 1428, y2: 600, stroke: C.ruleD, 'stroke-width': 3, 'stroke-dasharray': '6 9', opacity: 0 }, s3);
+  const conn1 = el('line', { x1: 474, y1: 600, x2: 818, y2: 600, stroke: C.ruleD, 'stroke-width': 3, 'stroke-dasharray': '6 9', opacity: 0 }, flow);
+  const conn2 = el('line', { x1: 1102, y1: 600, x2: 1428, y2: 600, stroke: C.ruleD, 'stroke-width': 3, 'stroke-dasharray': '6 9', opacity: 0 }, flow);
   tl.to([srcLbl, srcSub], { opacity: 1, duration: 0.3, stagger: 0.05 }, 5.5);
   tl.fromTo(gate, { scale: 0.9, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, opacity: 1, duration: 0.4, ease: 'back.out(1.6)' }, 5.45);
   tl.fromTo(db, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 5.55);
   tl.to([conn1, conn2], { opacity: 1, duration: 0.3 }, 5.55);
 
   // 들어오는 요청은 몰려 오고, 클라이언트를 지난 요청은 일정한 간격으로 나간다
-  const burst = [5.68, 5.72, 5.76, 5.8, 6.02, 6.06, 6.1, 6.36, 6.4, 6.44, 6.48, 6.72, 6.76, 6.8];
-  const p1 = burst.map((t0) => ({ t0, dy: (rnd() - 0.5) * 22, c: el('circle', { r: 8, fill: C.jade, opacity: 0 }, s3) }));
-  const p2 = Array.from({ length: 11 }, (_, i) => ({ t0: 5.9 + i * 0.11, c: el('circle', { r: 8, fill: C.jade, opacity: 0 }, s3) }));
+  // 장면이 끝날 때까지 흐름이 이어지도록 퇴장 시각에 맞춰 만든다(4개, 3개씩 번갈아 몰려 온다)
+  const burst = [];
+  for (let t0 = 5.68, n = 4; t0 < OUT3 - 0.5; t0 += 0.34, n = 7 - n) for (let j = 0; j < n; j++) burst.push(t0 + j * 0.04);
+  const p1 = burst.map((t0) => ({ t0, dy: (rnd() - 0.5) * 22, c: el('circle', { r: 8, fill: C.jade, opacity: 0 }, flow) }));
+  const p2 = Array.from({ length: Math.floor((OUT3 - 0.55 - 5.9) / 0.11) + 1 }, (_, i) => ({ t0: 5.9 + i * 0.11, c: el('circle', { r: 8, fill: C.jade, opacity: 0 }, flow) }));
   hooks.push((t) => {
-    const vis = t < 7.15;
+    const vis = t < OUT3 + 0.05;
     for (const p of p1) {
       const k = (t - p.t0) / 0.42;
       const on = vis && k >= 0 && k <= 1;
@@ -248,48 +270,52 @@ async function build() {
   hooks.push((t) => {
     // 도착하는 순간 DB 행이 잠깐 밝아진다
     dbRows.forEach((r, i) => {
-      if (t > 6.98) return;
+      if (t > OUT3 - 0.12) return;
       const hit = p2.some((p) => { const d = t - (p.t0 + 0.5); return d >= 0 && d < 0.12 && (Math.round(p.t0 * 100) % 4) === i; });
       r.style.fill = hit ? C.flash : C.ruleD;
     });
   });
 
-  // 수치
+  // 수치: 끝까지 남겨 두고, 그 아래에 적재 시간 줄이 들어온다
   const nums = [['13,724', 13724, '경기'], ['2,110', 2110, '팀'], ['13,608', 13608, '선수']];
   const numX = [120, 640, 1080];
-  const numEls = nums.map(([, v, unit], i) => {
-    const [t, parts] = spans(s3, numX[i], 905, [['0', 96, 850, C.ink], [' ' + unit, 32, 650, C.muted]]);
+  nums.forEach(([, v, unit], i) => {
+    const [t, parts] = spans(s3, numX[i], 800, [['0', 84, 850, C.ink], [' ' + unit, 30, 650, C.muted]]);
     gsap.set(t, { opacity: 0 });
     tl.fromTo(t, { y: 30 }, { y: 0, opacity: 1, duration: 0.4, ease: 'expo.out' }, 5.75 + i * 0.1);
     hooks.push((tt) => { parts[0].textContent = fmt(v * prog(tt, 5.8 + i * 0.1, 6.45 + i * 0.1, 'power3.out')); });
-    return t;
   });
-  const note = T(s3, 1800, 932, '2026.09.17 기준', 22, 500, C.muted, { 'text-anchor': 'end', opacity: 0 });
+  const note = T(s3, 1800, 800, '2026.09.17 기준', 22, 500, C.muted, { 'text-anchor': 'end', opacity: 0 });
   tl.to(note, { opacity: 1, duration: 0.3 }, 5.9);
-  textAt(note, [[0, '2026.09.17 기준'], [6.62, '배치 upsert, 리전 이전 효과 포함']]);
-  tl.to(numEls, { y: -30, opacity: 0, duration: 0.25, ease: 'power2.in', stagger: 0.04 }, 6.5);
 
-  // 기초 적재 200초 → 71초
-  const bLbl = T(s3, 120, 902, '기초 데이터 적재', 34, 750, C.ink, { opacity: 0 });
-  const bBar = el('rect', { x: 470, y: 868, width: 0, height: 44, rx: 10 }, s3);
+  // 기초 적재 200초 → 71초: 줄어든 뒤에도 원래 길이와 '200초'를 옅게 남겨 전후가 한 화면에서 읽히게 한다
+  const BY3 = 856;
+  const bLbl = T(s3, 120, BY3 + 34, '기초 데이터 적재', 34, 750, C.ink, { opacity: 0 });
+  const bOld = T(s3, 1800, BY3 + 35, '200초', 40, 820, C.muted, { 'text-anchor': 'end', opacity: 0 });
+  const BW = Math.round(1800 - bOld.getComputedTextLength() - 20 - 470); // '200초'가 오른쪽 여백에 딱 맞게 끝나는 막대 길이
+  const bTrack = el('rect', { x: 470, y: BY3, width: BW, height: 44, rx: 10, fill: C.rule, opacity: 0 }, s3);
+  const bBar = el('rect', { x: 470, y: BY3, width: 0, height: 44, rx: 10 }, s3);
   bBar.style.fill = C.ink;
-  const bVal = T(s3, 490, 903, '200초', 40, 820, C.ink, { opacity: 0 });
-  tl.to([bLbl, bVal], { opacity: 1, duration: 0.2 }, 6.58);
-  tl.to(bBar, { attr: { width: 1200 }, duration: 0.25, ease: 'expo.out' }, 6.58);
-  tl.to(bBar, { attr: { width: 426 }, fill: C.jade, duration: 0.3, ease: 'expo.inOut' }, 6.82);
+  const bVal = T(s3, 490, BY3 + 35, '200초', 40, 820, C.ink, { opacity: 0 });
+  const bNote = T(s3, 1800, BY3 + 76, '배치 upsert, 리전 이전 효과 포함', 22, 500, C.muted, { 'text-anchor': 'end', opacity: 0 });
+  tl.to([bLbl, bVal], { opacity: 1, duration: 0.2 }, 6.95);
+  tl.to(bBar, { attr: { width: BW }, duration: 0.3, ease: 'expo.out' }, 6.95);
+  tl.to(bTrack, { opacity: 1, duration: 0.25 }, 7.6);
+  tl.to(bBar, { attr: { width: BW * 71 / 200 }, fill: C.jade, duration: 0.35, ease: 'expo.inOut' }, 7.6);
+  tl.to([bOld, bNote], { opacity: 1, duration: 0.2, stagger: 0.08 }, 7.8); // 줄어드는 막대의 수치가 자리를 비킨 뒤에 나온다
   hooks.push((t) => {
     const w = parseFloat(bBar.getAttribute('width')) || 0;
     bVal.setAttribute('x', 470 + w + 20);
-    const v = 200 - 129 * prog(t, 6.82, 7.12, 'expo.inOut');
+    const v = 200 - 129 * prog(t, 7.6, 7.95, 'expo.inOut');
     bVal.textContent = `${Math.round(v)}초`;
-    bVal.setAttribute('fill', t > 6.95 ? C.jade : C.ink);
+    bVal.setAttribute('fill', t > 7.76 ? C.jade : C.ink);
   });
 
   // 3 → 7: 왼쪽으로 빠지며 리드미 장면으로
-  tl.to(dbRows[1], { fill: C.jade, duration: 0.12 }, 7.0);
-  tl.to(s3, { x: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, 7.1);
+  tl.to(dbRows[1], { fill: C.jade, duration: 0.12 }, OUT3 - 0.1);
+  tl.to(s3, { x: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, OUT3);
 
-  useBlock(7.42, 4.62); // 4. FantaSteel: 실무 다음
+  useBlock(7.42, AT.fanta); // 4. FantaSteel: 실무 다음
   /* ============ 4. FantaSteel ERP: 같은 발주에 60t 두 건 ============ */
   el('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#dotsD)' }, s4);
   tl.set(s4, { opacity: 1 }, 7.42);
@@ -385,46 +411,49 @@ async function build() {
   tl.to(B.tk, { x: '+=10', duration: 0.04, yoyo: true, repeat: 5, ease: 'none' }, 9.6);
   tl.to(B.tk, { y: 590, opacity: 0.3, duration: 0.3, ease: 'power2.in' }, 9.88);
 
-  const sum1 = T(s4, 120, 902, '초과 입고 0건, 원료 LOT 1개', 48, 800, C.jadeB, { opacity: 0 });
-  const sum2 = T(s4, 120, 950, '이 시나리오를 테스트로 고정했습니다', 26, 500, C.dMuted, { opacity: 0 });
+  const sum1 = T(s4, 120, 872, '초과 입고 0건, 원료 LOT 1개', 48, 800, C.jadeB, { opacity: 0 });
+  const sum2 = T(s4, 120, 918, '이 시나리오를 테스트로 고정했습니다', 26, 500, C.dMuted, { opacity: 0 });
   tl.fromTo([sum1, sum2], { y: 20 }, { y: 0, opacity: 1, duration: 0.35, ease: 'expo.out', stagger: 0.06 }, 9.9);
 
-  // 4 → 3: 장면이 걷히면 잉크가 경기장 가운데로 빨려 들어간다(잉크는 마지막 블록)
-  tl.to(s4, { opacity: 0, duration: 0.2 }, 10.14);
+  // 4 → 3: 결론을 읽을 시간을 둔 뒤 장면이 걷히고, 이어서 잉크가 경기장 가운데로 모인다(잉크는 마지막 블록)
+  tl.to(s4, { opacity: 0, duration: 0.2 }, 7.42 + LEN.fanta - 0.44);
 
-  useBlock(10.12, 16.05); // 5. LessonTree: 한솥밥 다음
+  useBlock(10.12, AT.lesson); // 5. LessonTree: 한솥밥 다음
   /* ============ 5. LessonTree: blue → green ============ */
-  tl.fromTo(s5, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.4, ease: 'expo.out', immediateRender: false }, 10.12);
+  const OUT5 = 10.12 + LEN.lesson - 0.3, SWITCH = 11.85; // SWITCH: Nginx 대상을 green으로 바꾸는 시각
+  tl.set(s5, { opacity: 1 }, 10.12);
   const s5title = T(s5, 120, 190, '과외나무 LessonTree', 60, 800, C.ink);
   const s5sub = T(s5, 120, 240, '팀장, GitHub Actions로 만든 blue/green 무중단 배포', 28, 500, C.muted);
-  T(s5, 160, 572, '요청', 36, 750, C.ink);
-  el('line', { x1: 260, y1: 560, x2: 520, y2: 560, stroke: C.jade, 'stroke-width': 5 }, s5);
-  const rBlue = el('path', { d: 'M760 560C960 560 980 380 1180 380', fill: 'none', 'stroke-width': 5 }, s5);
-  const rGreen = el('path', { d: 'M760 560C960 560 980 740 1180 740', fill: 'none', 'stroke-width': 5 }, s5);
+  const d5 = g(s5); // 배포 그림. 다른 장면처럼 제목이 먼저 나오고 그림이 뒤따른다
+  T(d5, 160, 572, '요청', 36, 750, C.ink);
+  el('line', { x1: 260, y1: 560, x2: 520, y2: 560, stroke: C.jade, 'stroke-width': 5 }, d5);
+  const rBlue = el('path', { d: 'M760 560C960 560 980 380 1180 380', fill: 'none', 'stroke-width': 5 }, d5);
+  const rGreen = el('path', { d: 'M760 560C960 560 980 740 1180 740', fill: 'none', 'stroke-width': 5 }, d5);
   rBlue.style.stroke = C.jade; rGreen.style.stroke = C.rule;
   rGreen.setAttribute('stroke-dasharray', '10 10');
-  const fullBlue = el('path', { d: 'M260 560H760C960 560 980 380 1180 380', fill: 'none', stroke: 'none' }, s5);
-  const fullGreen = el('path', { d: 'M260 560H760C960 560 980 740 1180 740', fill: 'none', stroke: 'none' }, s5);
-  const pkt = Array.from({ length: 28 }, (_, i) => ({ t0: 10.3 + i * 0.08, c: el('circle', { r: 8, fill: C.jade, opacity: 0 }, s5) }));
+  const fullBlue = el('path', { d: 'M260 560H760C960 560 980 380 1180 380', fill: 'none', stroke: 'none' }, d5);
+  const fullGreen = el('path', { d: 'M260 560H760C960 560 980 740 1180 740', fill: 'none', stroke: 'none' }, d5);
+  // 요청은 장면이 끝날 때까지 계속 들어온다. SWITCH 전에 출발한 요청은 blue로, 뒤에 출발한 요청은 green으로 간다
+  const pkt = Array.from({ length: Math.ceil((OUT5 - 10.4) / 0.08) }, (_, i) => ({ t0: 10.4 + i * 0.08, c: el('circle', { r: 8, fill: C.jade, opacity: 0 }, d5) }));
   const LB = fullBlue.getTotalLength(), LG = fullGreen.getTotalLength();
   hooks.push((t) => {
     for (const p of pkt) {
       const k = (t - p.t0) / 0.7;
-      const on = k >= 0 && k <= 1 && t < 12.5;
+      const on = k >= 0 && k <= 1;
       p.c.setAttribute('opacity', on ? (k > 0.9 ? (1 - k) / 0.1 : 1) : 0);
       if (!on) continue;
-      const toGreen = p.t0 >= 11.62;
+      const toGreen = p.t0 >= SWITCH;
       const path = toGreen ? fullGreen : fullBlue;
       const pt = path.getPointAtLength((toGreen ? LG : LB) * E('power1.inOut')(k));
       p.c.setAttribute('cx', pt.x); p.c.setAttribute('cy', pt.y);
     }
   });
-  const nginx = g(s5);
+  const nginx = g(d5);
   el('rect', { x: 520, y: 500, width: 240, height: 120, rx: 16, fill: C.surface, stroke: C.ink, 'stroke-width': 3 }, nginx);
   T(nginx, 640, 566, 'Nginx', 40, 820, C.ink, { 'text-anchor': 'middle' });
   T(nginx, 640, 600, 'upstream', 24, 500, C.muted, { 'text-anchor': 'middle', class: 'mono' });
   const mkBox = (y, name, port) => {
-    const b = g(s5);
+    const b = g(d5);
     const r = el('rect', { x: 1180, y, width: 460, height: 120, rx: 16, 'stroke-width': 3 }, b);
     const [, nm] = spans(b, 1410, y + 54, [[name + ' ', 40, 820, C.ink], [port, 32, 700, C.muted, { class: 'mono' }]], { 'text-anchor': 'middle' });
     const stt = T(b, 1410, y + 94, '', 26, 600, C.muted, { 'text-anchor': 'middle' });
@@ -435,46 +464,53 @@ async function build() {
   Object.assign(blue.r.style, { fill: C.tint, stroke: C.jade });
   Object.assign(green.r.style, { fill: C.surface, stroke: C.muted });
   green.r.setAttribute('stroke-dasharray', '12 10');
-  textAt(blue.stt, [[0, 'v1 운영 중'], [12.0, '중지, 삭제']]);
-  textAt(green.stt, [[0, '비어 있음'], [10.78, 'v2 기동'], [11.3, '헬스체크 통과'], [11.62, 'v2 운영 중']], { '헬스체크 통과': { fill: C.jade }, 'v2 운영 중': { fill: C.jade }, 'v2 기동': { fill: C.ink }, '비어 있음': { fill: C.muted } });
-  tl.set(green.r, { attr: { 'stroke-dasharray': 'none' } }, 10.78);
-  tl.to(green.r, { stroke: C.ink, duration: 0.2 }, 10.78);
-  tl.fromTo(green.b, { scale: 1 }, { scale: 1.04, transformOrigin: '50% 50%', duration: 0.12, yoyo: true, repeat: 1 }, 10.78);
-  [11.12, 11.32].forEach((at) => {
-    const ring = el('rect', { x: 1180, y: 680, width: 460, height: 120, rx: 16, fill: 'none', stroke: C.jade, 'stroke-width': 4, opacity: 0 }, s5);
+  // blue는 SWITCH 전에 출발한 마지막 요청이 도착한 뒤에(0.72 뒤) 내린다
+  const DRAIN = SWITCH + 0.72;
+  textAt(blue.stt, [[0, 'v1 운영 중'], [DRAIN, '중지, 삭제']]);
+  textAt(green.stt, [[0, '비어 있음'], [10.9, 'v2 기동'], [11.45, '헬스체크 통과'], [SWITCH, 'v2 운영 중']], { '헬스체크 통과': { fill: C.jade }, 'v2 운영 중': { fill: C.jade }, 'v2 기동': { fill: C.ink }, '비어 있음': { fill: C.muted } });
+  tl.set(green.r, { attr: { 'stroke-dasharray': 'none' } }, 10.9);
+  tl.to(green.r, { stroke: C.ink, duration: 0.2 }, 10.9);
+  tl.fromTo(green.b, { scale: 1 }, { scale: 1.04, transformOrigin: '50% 50%', duration: 0.12, yoyo: true, repeat: 1 }, 10.9);
+  [11.25, 11.45].forEach((at) => {
+    const ring = el('rect', { x: 1180, y: 680, width: 460, height: 120, rx: 16, fill: 'none', stroke: C.jade, 'stroke-width': 4, opacity: 0 }, d5);
     tl.fromTo(ring, { scale: 1, opacity: 0.7, transformOrigin: '50% 50%' }, { scale: 1.25, opacity: 0, duration: 0.55, ease: 'power2.out' }, at);
   });
-  tl.to(rBlue, { stroke: C.rule, duration: 0.2 }, 11.62);
-  tl.set(rBlue, { attr: { 'stroke-dasharray': '10 10' } }, 11.62);
-  tl.set(rGreen, { attr: { 'stroke-dasharray': 'none' } }, 11.62);
-  tl.to(rGreen, { stroke: C.jade, duration: 0.2 }, 11.62);
-  tl.to(green.r, { fill: C.tint, stroke: C.jade, duration: 0.25 }, 11.62);
-  tl.to(blue.r, { fill: C.surface, stroke: C.ink, duration: 0.25 }, 11.62);
-  tl.fromTo(nginx, { scale: 1 }, { scale: 1.06, transformOrigin: '50% 50%', duration: 0.12, yoyo: true, repeat: 1 }, 11.6);
-  const reload = T(s5, 640, 474, 'nginx -s reload', 26, 700, C.jade, { 'text-anchor': 'middle', class: 'mono', opacity: 0 });
-  tl.fromTo(reload, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: 'expo.out' }, 11.6);
-  tl.to(reload, { opacity: 0, duration: 0.2 }, 12.15);
-  tl.to(blue.b, { opacity: 0.35, duration: 0.3 }, 12.0);
-  tl.set(blue.r, { attr: { 'stroke-dasharray': '12 10' } }, 12.0);
+  tl.to(rBlue, { stroke: C.rule, duration: 0.2 }, SWITCH);
+  tl.set(rBlue, { attr: { 'stroke-dasharray': '10 10' } }, SWITCH);
+  tl.set(rGreen, { attr: { 'stroke-dasharray': 'none' } }, SWITCH);
+  tl.to(rGreen, { stroke: C.jade, duration: 0.2 }, SWITCH);
+  tl.to(green.r, { fill: C.tint, stroke: C.jade, duration: 0.25 }, SWITCH);
+  tl.to(blue.r, { fill: C.surface, stroke: C.ink, duration: 0.25 }, SWITCH);
+  tl.fromTo(nginx, { scale: 1 }, { scale: 1.06, transformOrigin: '50% 50%', duration: 0.12, yoyo: true, repeat: 1 }, SWITCH - 0.02);
+  const reload = T(d5, 640, 474, 'nginx -s reload', 26, 700, C.jade, { 'text-anchor': 'middle', class: 'mono', opacity: 0 });
+  tl.fromTo(reload, { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.2, ease: 'expo.out' }, SWITCH - 0.02);
+  tl.to(reload, { opacity: 0, duration: 0.2 }, SWITCH + 0.6);
+  tl.to(blue.b, { opacity: 0.35, duration: 0.3 }, DRAIN);
+  tl.set(blue.r, { attr: { 'stroke-dasharray': '12 10' } }, DRAIN);
   gsap.set([s5title, s5sub], { opacity: 0 });
-  tl.fromTo([s5title, s5sub], { y: 20 }, { y: 0, opacity: 1, duration: 0.4, ease: 'expo.out', stagger: 0.06 }, 10.45);
-  tl.to(s5, { x: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, 12.38);
+  tl.fromTo([s5title, s5sub], { y: 20 }, { y: 0, opacity: 1, duration: 0.4, ease: 'expo.out', stagger: 0.06 }, 10.15);
+  tl.fromTo(d5, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 10.22);
+  const s5sum = T(s5, 120, 906, '헬스체크를 통과해야 Nginx 대상을 바꿉니다', 48, 800, C.jade, { opacity: 0 });
+  tl.fromTo(s5sum, { y: 20 }, { y: 0, opacity: 1, duration: 0.35, ease: 'expo.out' }, SWITCH + 0.3);
+  tl.to(s5, { x: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, OUT5);
 
-  useBlock(12.45, 10.35); // 7. 리드미, 8. 한솥밥: PitchLog 다음
+  useBlock(12.45, AT.readme); // 7. 리드미: PitchLog 다음
   /* ============ 7. 리드미: 세 그룹이 같은 공고를 올려도 공고는 한 행 ============ */
+  const OUT7 = 12.45 + LEN.readme - 0.3;
   tl.set(s7, { opacity: 1 }, 12.45);
   const s7title = T(s7, 120, 190, '리드미', 60, 800, C.ink);
   const s7sub = T(s7, 120, 240, '개인 프로젝트, 여러 그룹이 같은 공고를 올려도 공고는 한 행', 28, 500, C.muted);
+  // 주소는 서로 달라도 공고 번호는 같다는 점이 먼저 읽히도록 번호만 강조한다
   const srcCards = [
-    ['그룹 A', 'saramin.co.kr/…12345?utm_source=x'],
-    ['그룹 B', 'm.saramin.co.kr/…12345'],
-    ['그룹 C', 'saramin.co.kr/…12345?ref=share'],
-  ].map(([who, link], i) => {
+    ['그룹 A', 'saramin.co.kr/…', '?utm_source=x'],
+    ['그룹 B', 'm.saramin.co.kr/…', ''],
+    ['그룹 C', 'saramin.co.kr/…', '?ref=share'],
+  ].map(([who, pre, post], i) => {
     const c = g(s7);
     const y = 372 + i * 120;
     el('rect', { x: 120, y, width: 470, height: 96, rx: 14, fill: C.surface, stroke: C.ruleD, 'stroke-width': 2.5 }, c);
     T(c, 146, y + 40, who, 26, 750, C.ink);
-    T(c, 146, y + 74, link, 19, 500, C.muted, { class: 'mono' });
+    spans(c, 146, y + 74, [[pre, 21, 500, C.muted], ['12345', 21, 700, C.jade], [post, 21, 500, C.muted]], { class: 'mono' });
     return { c, yc: y + 48 };
   });
   const keyBox = g(s7);
@@ -500,32 +536,34 @@ async function build() {
   tl.fromTo(jobDb, { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 12.92);
   tl.to([...srcPaths, keyToDb], { opacity: 1, duration: 0.3 }, 12.95);
   // 세 그룹의 요청이 공고키로 모이고, 처음 하나만 DB까지 간다
-  const sPk = srcPaths.map((p, i) => ({ p, len: p.getTotalLength(), t0: 13.05 + i * 0.15, c: el('circle', { r: 9, fill: C.jade, opacity: 0 }, s7) }));
-  const dbPk = { t0: 13.55, c: el('circle', { r: 9, fill: C.jade, opacity: 0 }, s7) };
+  const sPk = srcPaths.map((p, i) => ({ p, len: p.getTotalLength(), t0: 13.3 + i * 0.15, c: el('circle', { r: 9, fill: C.jade, opacity: 0 }, s7) }));
+  const dbPk = { t0: 13.8, c: el('circle', { r: 9, fill: C.jade, opacity: 0 }, s7) };
   hooks.push((t) => {
     for (const q of sPk) {
       const k = (t - q.t0) / 0.45;
-      const on = k >= 0 && k <= 1 && t < 15.0;
+      const on = k >= 0 && k <= 1 && t < OUT7;
       q.c.setAttribute('opacity', on ? (k > 0.88 ? (1 - k) / 0.12 : 1) : 0);
       if (on) { const pt = q.p.getPointAtLength(q.len * E('power1.inOut')(k)); q.c.setAttribute('cx', pt.x); q.c.setAttribute('cy', pt.y); }
     }
     const k = (t - dbPk.t0) / 0.4;
-    const on = k >= 0 && k <= 1 && t < 15.0;
+    const on = k >= 0 && k <= 1 && t < OUT7;
     dbPk.c.setAttribute('opacity', on ? (k > 0.88 ? (1 - k) / 0.12 : 1) : 0);
     if (on) { dbPk.c.setAttribute('cx', 1104 + 322 * E('power1.inOut')(k)); dbPk.c.setAttribute('cy', 540); }
   });
-  [13.5, 13.65, 13.8].forEach((at) => tl.fromTo(keyBox, { scale: 1 }, { scale: 1.05, transformOrigin: '50% 50%', duration: 0.08, yoyo: true, repeat: 1 }, at));
-  tl.to(jobRows[0], { fill: C.jade, duration: 0.12 }, 13.95);
-  tl.fromTo(conflict, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: 'expo.out' }, 13.68);
-  const s7sum1 = T(s7, 120, 902, '공고 본체 1행, LLM 분석 1회', 48, 800, C.jade, { opacity: 0 });
-  const s7sum2 = T(s7, 120, 950, '공고키에 unique를 걸고 ON CONFLICT DO NOTHING으로 삽입했습니다', 26, 500, C.muted, { opacity: 0 });
-  tl.fromTo([s7sum1, s7sum2], { y: 20 }, { y: 0, opacity: 1, duration: 0.35, ease: 'expo.out', stagger: 0.06 }, 14.1);
-  tl.to(s7, { x: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, 14.98);
+  [13.75, 13.9, 14.05].forEach((at) => tl.fromTo(keyBox, { scale: 1 }, { scale: 1.05, transformOrigin: '50% 50%', duration: 0.08, yoyo: true, repeat: 1 }, at));
+  tl.to(jobRows[0], { fill: C.jade, duration: 0.12 }, 14.2);
+  tl.fromTo(conflict, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: 'expo.out' }, 13.93);
+  const s7sum1 = T(s7, 120, 872, '공고 본체 1행, LLM 분석 1회', 48, 800, C.jade, { opacity: 0 });
+  const s7sum2 = T(s7, 120, 918, '공고키에 unique를 걸고 ON CONFLICT DO NOTHING으로 삽입했습니다', 26, 500, C.muted, { opacity: 0 });
+  tl.fromTo([s7sum1, s7sum2], { y: 20 }, { y: 0, opacity: 1, duration: 0.35, ease: 'expo.out', stagger: 0.06 }, 14.35);
+  tl.to(s7, { x: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, OUT7);
 
+  useBlock(15.25, AT.hansot); // 8. 한솥밥: 리드미 다음
   /* ============ 8. 한솥밥: 판정은 규칙, LLM은 못 읽은 계획서만 ============ */
+  const OUT8 = 15.25 + LEN.hansot - 0.3;
   tl.set(s8, { opacity: 1 }, 15.25);
   const s8title = T(s8, 120, 190, '한솥밥', 60, 800, C.ink);
-  const s8sub = T(s8, 120, 240, '해커톤 5인 대상, 판정은 규칙이 하고 LLM은 추출만', 28, 500, C.muted);
+  const s8sub = T(s8, 120, 240, '해커톤 대상(5인 팀), 판정은 규칙이 하고 LLM은 추출만', 28, 500, C.muted);
   const stepBox = (x, head, sub1, sub2) => {
     const b = g(s8);
     const r = el('rect', { x, y: 360, width: 460, height: 150, rx: 16, 'stroke-width': 3 }, b);
@@ -545,35 +583,36 @@ async function build() {
   tl.to(arrs, { opacity: 1, duration: 0.25, stagger: 0.12 }, 15.55);
   const hi = (s, at) => tl.to(s.r, { fill: C.tint, stroke: C.jade, duration: 0.2 }, at);
   const lo = (s, at) => tl.to(s.r, { fill: C.surface, stroke: C.ruleD, duration: 0.2 }, at);
-  hi(st1, 15.85); lo(st1, 16.45); hi(st2, 16.45); lo(st2, 17.0); hi(st3, 17.0);
+  hi(st1, 15.85); lo(st1, 16.8); hi(st2, 16.8); lo(st2, 17.5); hi(st3, 17.5);
 
   // 양식을 흔든 표본의 정확도: 규칙만 71.4%, 못 읽은 계획서만 LLM에 넘기면 99.0%
+  // 수치는 늘 막대 끝 바깥에 둔다(99%에서도 오른쪽 여백 안에 들어오도록 막대 전체 길이를 AW로 잡는다)
+  const AW = 1150;
   const aLbl = T(s8, 120, 690, '양식을 흔든 표본', 34, 750, C.ink, { opacity: 0 });
   const aMode = T(s8, 120, 728, '', 24, 600, C.muted);
-  textAt(aMode, [[0, ''], [15.95, '규칙만'], [16.55, '못 읽은 계획서만 LLM에']], { '규칙만': { fill: C.muted }, '못 읽은 계획서만 LLM에': { fill: C.jade } });
-  const aTrack = el('rect', { x: 470, y: 662, width: 1200, height: 44, rx: 10, fill: C.rule, opacity: 0 }, s8);
+  textAt(aMode, [[0, ''], [15.95, '규칙만'], [16.85, '못 읽은 계획서만 LLM에']], { '규칙만': { fill: C.muted }, '못 읽은 계획서만 LLM에': { fill: C.jade } });
+  const aTrack = el('rect', { x: 470, y: 662, width: AW, height: 44, rx: 10, fill: C.rule, opacity: 0 }, s8);
   const aBar = el('rect', { x: 470, y: 662, width: 0, height: 44, rx: 10 }, s8);
   aBar.style.fill = C.ink;
-  const aVal = T(s8, 1690, 697, '', 40, 820, C.ink, { 'text-anchor': 'end' });
+  const aVal = T(s8, 490, 697, '', 40, 820, C.ink);
   tl.to([aLbl, aTrack], { opacity: 1, duration: 0.25 }, 15.85);
-  tl.to(aBar, { attr: { width: 1200 * 0.714 }, duration: 0.45, ease: 'expo.out' }, 15.95);
-  tl.to(aBar, { attr: { width: 1200 * 0.99 }, fill: C.jade, duration: 0.45, ease: 'expo.inOut' }, 16.55);
+  tl.to(aBar, { attr: { width: AW * 0.714 }, duration: 0.45, ease: 'expo.out' }, 15.95);
+  // 71.4%를 읽을 시간을 둔 뒤 99.0%로 늘린다
+  tl.to(aBar, { attr: { width: AW * 0.99 }, fill: C.jade, duration: 0.5, ease: 'power2.inOut' }, 16.85);
   hooks.push((t) => {
     if (t < 15.95) { aVal.textContent = ''; return; }
-    const v = 71.4 * prog(t, 15.95, 16.4, 'expo.out') + 27.6 * prog(t, 16.55, 17.0, 'expo.inOut');
+    const v = 71.4 * prog(t, 15.95, 16.4, 'expo.out') + 27.6 * prog(t, 16.85, 17.35, 'power2.inOut');
     aVal.textContent = v.toFixed(1) + '%';
     const w = parseFloat(aBar.getAttribute('width')) || 0;
-    const inside = w > 1000;
-    aVal.setAttribute('x', inside ? 470 + w - 20 : 470 + w + 20);
-    aVal.setAttribute('text-anchor', inside ? 'end' : 'start');
-    aVal.setAttribute('fill', inside ? C.paper : C.ink);
+    aVal.setAttribute('x', 470 + w + 20);
+    aVal.setAttribute('fill', t > 17.1 ? C.jade : C.ink);
   });
-  const s8sum1 = T(s8, 120, 902, '판정 코드의 LLM 호출 0', 48, 800, C.jade, { opacity: 0 });
-  const s8sum2 = T(s8, 120, 950, '근거는 LLM이 쓴 문장이 아니라 원문 위치 표식에서 꺼냈습니다', 26, 500, C.muted, { opacity: 0 });
-  tl.fromTo([s8sum1, s8sum2], { y: 20 }, { y: 0, opacity: 1, duration: 0.35, ease: 'expo.out', stagger: 0.06 }, 17.15);
-  tl.to(s8, { x: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, 17.82);
+  const s8sum1 = T(s8, 120, 872, '판정 코드의 LLM 호출 0', 48, 800, C.jade, { opacity: 0 });
+  const s8sum2 = T(s8, 120, 918, '근거는 LLM이 쓴 문장이 아니라 원문 위치 표식에서 꺼냈습니다', 26, 500, C.muted, { opacity: 0 });
+  tl.fromTo([s8sum1, s8sum2], { y: 20 }, { y: 0, opacity: 1, duration: 0.35, ease: 'expo.out', stagger: 0.06 }, 17.65);
+  tl.to(s8, { x: -60, opacity: 0, duration: 0.3, ease: 'power2.in' }, OUT8);
 
-  useBlock(18.12, 18.5); // 6. 관계도와 이름
+  useBlock(18.12, AT.close); // 6. 관계도와 이름
   /* ============ 6. 관계도와 이름 ============ */
   const map = g(s6);
   const skills = [
@@ -587,7 +626,7 @@ async function build() {
     ['fantasteel', 'FantaSteel ERP', '팀 프로젝트 5인, 2026.09 – 2026.10', '../assets/marks/fantasteel.svg', false],
     ['pitchlog', 'PitchLog League', '개인 프로젝트, 2026.08 – 2026.10', '../assets/marks/pitchlog.svg', false],
     ['readme', '리드미', '개인 프로젝트, 2026.11 – 현재', '../assets/marks/readme.svg', false],
-    ['hansotbap', '한솥밥', '해커톤 5인 대상, 2026.11', '../assets/marks/hansotbap.svg', false],
+    ['hansotbap', '한솥밥', '해커톤 대상(5인 팀), 2026.11', '../assets/marks/hansotbap.svg', false],
     ['lessontree', '과외나무 LessonTree', '팀 프로젝트 3인 팀장, 2024.04 – 2024.05', '../assets/marks/lessontree.png', true],
   ];
   const SK = { x: 330, y: 160, w: 330, head: 56, row: 46 };
@@ -618,7 +657,7 @@ async function build() {
     const pad = tile ? 8 : 0;
     el('image', { href: mark, x: EX.x + 22 + pad, y: y + 25 + pad, width: 56 - pad * 2, height: 56 - pad * 2 }, rg);
     T(rg, EX.x + 98, y + 52, title, 29, 750, C.ink);
-    T(rg, EX.x + 98, y + 82, sub, 21, 500, C.muted);
+    T(rg, EX.x + 98, y + 82, sub, 22, 500, C.muted);
     return rg;
   });
   const lines = [];
@@ -640,7 +679,8 @@ async function build() {
   tl.to(lines, { strokeDashoffset: 0, duration: 0.38, ease: 'power2.out', stagger: 0.02 }, 18.45);
   tl.to(nm, { opacity: 1, duration: 0.2 }, 18.85);
   tl.to(lines, { attr: { 'stroke-width': 4.4 }, opacity: 0.9, duration: 0.18, yoyo: true, repeat: 1, stagger: 0.008 }, 19.05);
-  tl.to(map, { opacity: 0, scale: 0.96, svgOrigin: '960 540', duration: 0.35, ease: 'power2.in' }, 19.48);
+  // 선이 다 그려진 관계도를 잠깐 보여 준 뒤 걷는다
+  tl.to(map, { opacity: 0, scale: 0.96, svgOrigin: '960 540', duration: 0.35, ease: 'power2.in' }, 20.2);
 
   const endG = g(s6);
   const clip = (id, y, h) => {
@@ -652,34 +692,39 @@ async function build() {
   T(endG, 120, 598, '같은 요청이 두 번 와도, 결과는 한 번만 남기는 백엔드 개발자', 50, 680, C.ink, { 'clip-path': 'url(#c2)' });
   T(endG, 120, 676, 'donasman.github.io', 40, 500, C.jade, { class: 'mono', 'clip-path': 'url(#c3)' });
   const endBar = el('rect', { x: 120, y: 726, width: 0, height: 10, rx: 5, fill: C.jade }, endG);
-  tl.to(c1, { attr: { width: 1700 }, duration: 0.55, ease: 'expo.out' }, 19.60);
-  tl.to(c2, { attr: { width: 1700 }, duration: 0.55, ease: 'expo.out' }, 19.70);
-  tl.to(c3, { attr: { width: 1700 }, duration: 0.55, ease: 'expo.out' }, 19.78);
-  tl.to(endBar, { attr: { width: 520 }, duration: 0.5, ease: 'expo.out' }, 19.85);
+  // 관계도가 다 걷힌 뒤에 이름이 나온다
+  tl.to(c1, { attr: { width: 1700 }, duration: 0.55, ease: 'expo.out' }, 20.58);
+  tl.to(c2, { attr: { width: 1700 }, duration: 0.55, ease: 'expo.out' }, 20.68);
+  tl.to(c3, { attr: { width: 1700 }, duration: 0.55, ease: 'expo.out' }, 20.76);
+  tl.to(endBar, { attr: { width: 520 }, duration: 0.5, ease: 'expo.out' }, 20.83);
 
   useBlock(0, 0); // 크롬과 장면 사이 잉크 전환(새 순서의 시각)
-  // 실무 → FantaSteel: 마지막 '배치' 칸에서 잉크가 번진다
-  tl.set(flood, { attr: { cx: BX + 19 * (CW + CG) + CW / 2, cy: BY[1] + BH / 2 } }, 4.25);
-  tl.fromTo(flood, { attr: { r: 0 } }, { attr: { r: 2300 }, duration: 0.4, ease: 'power2.in', immediateRender: false }, 4.3);
-  // FantaSteel → PitchLog: 잉크가 경기장 가운데로 빨려 들어간다
-  tl.set(flood, { attr: { cx: 960, cy: 530 } }, 7.44);
-  tl.fromTo(flood, { attr: { r: 2300 } }, { attr: { r: 0 }, duration: 0.45, ease: 'power3.inOut', immediateRender: false }, 7.46);
+  // 실무 → FantaSteel: 마지막 '배치' 칸에서 잉크가 번진다. 0.38 뒤 화면을 다 덮고, 그때 FantaSteel 장면이 켜진다
+  const inkIn = AT.fanta - 0.38;
+  tl.set(flood, { attr: { cx: BX + 19 * (CW + CG) + CW / 2, cy: BY[1] + BH / 2 } }, inkIn - 0.05);
+  tl.fromTo(flood, { attr: { r: 0 } }, { attr: { r: 2300 }, duration: 0.4, ease: 'power2.in', immediateRender: false }, inkIn);
+  // FantaSteel → PitchLog: 잉크가 경기장 가운데 점으로 모인다. 화면을 막 덮는 크기(1110)에서 줄기 시작해야
+  // 빈 화면으로 멈춰 있다가 갑자기 닫히지 않는다
+  const inkOut = AT.pitch - 0.24;
+  tl.set(flood, { attr: { cx: 960, cy: 530 } }, inkOut - 0.16);
+  tl.fromTo(flood, { attr: { r: 1110 } }, { attr: { r: 0 }, duration: 0.5, ease: 'power2.inOut', immediateRender: false }, inkOut);
 
   /* ============ 크롬: 이름, 주소, 진행 막대, 타임코드 ============ */
   const [brand, brandParts] = spans(chrome, 120, 100, [['정건희', 28, 800, C.ink], ['쇼릴 2026', 28, 500, C.muted, { dx: 14 }]]);
   const url = T(chrome, 1800, 100, 'donasman.github.io', 24, 500, C.muted, { class: 'mono', 'text-anchor': 'end' });
   const track = el('rect', { x: 120, y: 1012, width: 1680, height: 3, rx: 1.5, fill: C.rule }, chrome);
   const bar = el('rect', { x: 120, y: 1011, width: 0, height: 5, rx: 2.5, fill: C.jade }, chrome);
-  const marks = [2.3, 4.62, 7.65, 10.35, 13.15, 16.05, 18.5].map((s) => el('rect', { x: 120 + (1680 * s) / BASE - 1, y: 1004, width: 2, height: 19, rx: 1, fill: C.ruleD }, chrome));
+  const marks = [WORK, AT.fanta, AT.pitch, AT.readme, AT.hansot, AT.lesson, AT.close].map((s) => el('rect', { x: 120 + (1680 * s) / BASE - 1, y: 1004, width: 2, height: 19, rx: 1, fill: C.ruleD }, chrome));
   const tc = T(chrome, 1800, 978, '00:00.00', 22, 500, C.muted, { class: 'mono', 'text-anchor': 'end' });
-  const scene = T(chrome, 120, 978, '', 22, 500, C.muted, { class: 'mono' });
-  textAt(scene, [[0, ''], [2.3, '실무'], [4.62, '팀 프로젝트'], [7.65, '개인 프로젝트'], [10.35, '개인 프로젝트'], [13.15, '해커톤'], [16.05, '팀 프로젝트'], [18.5, '']]);
+  // 한글 라벨이라 고정폭 글꼴 대신 본문 글꼴을 쓴다(고정폭 글꼴에는 한글이 없어 기기마다 다른 글꼴로 바뀐다)
+  const scene = T(chrome, 120, 978, '', 22, 500, C.muted);
+  textAt(scene, [[0, ''], [WORK, '실무'], [AT.fanta, '팀 프로젝트'], [inkOut, '개인 프로젝트'], [AT.readme, '개인 프로젝트'], [AT.hansot, '해커톤'], [AT.lesson, '팀 프로젝트'], [AT.close, '']]);
   hooks.push((t) => {
     bar.setAttribute('width', (1680 * t) / BASE);
     const real = t * SLOW, s = Math.floor(real), cs = Math.floor((real - s) * 100);
     tc.textContent = `00:${String(s).padStart(2, '0')}.${String(cs).padStart(2, '0')}`;
   });
-  const darkOn = 4.5, darkOff = 7.66;
+  const darkOn = inkIn + 0.2, darkOff = inkOut + 0.06;
   const recolor = (at, toDark) => {
     tl.to([brandParts[0]], { fill: toDark ? C.dText : C.ink, duration: 0.15 }, at);
     tl.to([brandParts[1], url, tc, scene], { fill: toDark ? C.dMuted : C.muted, duration: 0.15 }, at);
@@ -689,10 +734,10 @@ async function build() {
   };
   recolor(darkOn, true);
   recolor(darkOff, false);
-  tl.fromTo([brand, url], { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.15);
+  tl.fromTo(chrome, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.05);
 
-  // 끝: 종이색으로 덮어 처음 프레임과 이어지게 한다
-  tl.to(fadeOut, { opacity: 1, duration: 0.15, ease: 'none' }, BASE - 0.15);
+  // 끝: 종이색으로 다 덮은 뒤 몇 프레임 쉬고 끝난다. 처음 프레임도 종이색뿐이라 반복 재생이 끊기지 않는다
+  tl.to(fadeOut, { opacity: 1, duration: 0.2, ease: 'none' }, BASE - 0.28);
   tl.set({}, {}, BASE);
 
   window.renderAt = (t) => {
@@ -701,6 +746,18 @@ async function build() {
   };
   window.reelDuration = DUR;
   window.reelFps = FPS;
+  // render.py가 쓰는 값(실제 초). 장면 길이를 바꿔도 따라 움직인다
+  const real = (key, old0, ...ts) => ts.map((t) => +((AT[key] + t - old0) * SLOW).toFixed(2));
+  window.reelPosterAt = real('close', 18.12, 21.7)[0]; // 끝 장면(이름)이 다 나온 시점
+  window.reelSheet = [ // --sheet로 찍는 확인용 시점: 장면마다 중간 상태와 결론이 다 나온 상태
+    ...real('open', 0, 0.8, 1.9, WORK + 1.0, WORK + 2.3),
+    ...real('fanta', 7.42, 8.4, 9.3, 10.6),
+    ...real('pitch', 4.7, 5.1, 6.7, 7.4, 8.4),
+    ...real('readme', 12.45, 13.5, 15.2),
+    ...real('hansot', 15.25, 16.5, 17.45, 18.5),
+    ...real('lesson', 10.12, 11.3, 12.0, 13.0),
+    ...real('close', 18.12, 19.0, 20.0, 21.7),
+  ];
   window.reelReady = true;
 
   if (!location.hash.startsWith('#render')) {
